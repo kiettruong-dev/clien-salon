@@ -30,10 +30,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { accessToken } = useGlobalSelector()
     // const dispatch = useAppDispatch()
     const [isLogin, setIsLogin] = useState(!!accessToken)
-    console.log('setIsLogin: ', setIsLogin);
+    // console.log('setIsLogin: ', setIsLogin);
     // const [messageApi, contextHolder] = message.useMessage();
-    const login = () => {}
-    const logout = () => {}
+    const login = () => { }
+    const logout = () => { }
     // const login = async (username: string, password: string) => {
     //     try {
     //         messageApi.open({

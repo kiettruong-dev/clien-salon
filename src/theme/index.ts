@@ -7,12 +7,4 @@ export const themeLight: ThemeConfig = {
        
     }
 }
-export const themeDark: ThemeConfig = {
-    token: {
-        
-    },
-    components: {
-        
-    }
-}
 
