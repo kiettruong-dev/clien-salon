@@ -1,19 +1,34 @@
-import { Carousel, Image } from "antd"
-import { ImageBanner } from "./data";
-import { ContainerBanner } from "./styled";
+//node_modules
+import { Divider } from "antd"
+//components
+import HomeServices from "./components/home_services"
+import HomeBarber from "./components/home_barber"
+import HomeShop from "./components/home_shop"
+//actions
+//selector
+//function
+//constants
+//styled
+
 
 const HomeScreen = () => {
 
+    // -------------------------- VAR ---------------------------
+    // -------------------------- STATE -------------------------
+    // -------------------------- REDUX -------------------------
+    // -------------------------- FUNCTION ----------------------
+    // -------------------------- EFFECT ------------------------
+    // -------------------------- RENDER ------------------------
+    
+    // -------------------------- MAIN --------------------------
+
     return (
-        <div className="h-screen w-full">
-            <Carousel autoplay>
-                {ImageBanner.map((img) =>
-                    <ContainerBanner>
-                        <Image preview={false} width='100%' height='100%' className="rounded-lg" src={img}></Image>
-                    </ContainerBanner>
-                )}
-            </Carousel>
-            home
+        <div className="h-fit w-full pb-4">
+            <HomeServices/>
+            <Divider className="my-16"></Divider>
+            <HomeBarber/>
+            <Divider className="my-16"></Divider>
+            <HomeShop/>
         </div>
     )
 }

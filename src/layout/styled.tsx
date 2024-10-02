@@ -1,3 +1,4 @@
+import { Row } from "antd";
 import styled from "styled-components";
 
 export const Container = styled.div <{ width: number }>`
@@ -5,33 +6,74 @@ export const Container = styled.div <{ width: number }>`
     width: ${({ width }) => `calc(100vw - ${width}px)`};
     height: auto;
     min-height: 100vh;
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 1025px) {
+        width: 100vw;
+    }
+    @media screen and (max-width: 769px) {
         width: 100vw;
     }
 `
-export const ContainerHeard = styled.div`
-   display: flex;
+export const ContainerHeard = styled(Row)`
    justify-content: space-between;
    height: 100%;
    padding: 0 108px;
    align-items: center;
-   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 1025px) {
         width: 100vw;
-        padding: 10px 10px 0;
+        padding: 0 20px;
+    }
+    @media screen and (max-width: 769px) {
+        width: 100vw;
+        padding: 0 10px;
+    }
+`
+export const ContainerFooter = styled(Row)`
+   justify-content: space-between;
+   height: 100%;
+   padding: 30px 108px;
 
-
+    @media screen and (max-width: 1025px) {
+        width: 100vw;
+        padding: 30px 20px;
+    }
+    @media screen and (max-width: 769px) {
+        width: 100vw;
+        padding: 30px 10px;
     }
 `
 export const ContainerBody = styled.div`
     width: 100%;
-    padding: 10px 32px 0;
+    padding: 20px 32px 0;
+
+    @media screen and (max-width: 1025px) {
+        width: 100%;
+        padding: 0 20px;
+    }
+    @media screen and (max-width: 769px) {
+        width: 100%;
+        padding: 0 10px;
+    }
+   
+`
+
+export const CsLogo = styled.div`
+    width: 300px;
+    height: 50px;
 
     @media screen and (max-width: 768px) {
-        width: 100vw;
-        padding: 10px 10px 0;
+        width: 200px;
+        height: 100%;
 
+    }
+    @media screen and (max-width: 426px) {
+        width: 150px;
+        height: 100%;
+
+    }
+    @media screen and (max-width: 375px) {
+        width: 100px;
+        height: 100%;
 
     }
 `

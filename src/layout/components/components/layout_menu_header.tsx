@@ -11,7 +11,7 @@ import { hightLightByUrl } from '../../../utils';
 import { items } from '../../../constants/menu';
 //styled
 
-const LayoutMenuHeader = () => {
+const LayoutMenuHeader = ({ isMobile }: { isMobile?: boolean }) => {
 
     // -------------------------- VAR ---------------------------
     const navigate = useNavigate()
@@ -33,10 +33,10 @@ const LayoutMenuHeader = () => {
     return (
         <Menu
             selectedKeys={currentKey}
-            mode="horizontal"
+            mode={isMobile ? "inline" : "horizontal"}
             className='fixed-menu'
             _internalDisableMenuItemTitleTooltip={true}
-            style={{ background: 'transparent', border: 'none', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ background: 'transparent', border: 'none', width: '100%', display: `${isMobile ? '' : 'flex'}`, justifyContent: 'center', alignItems: 'center' }}
         >
             {menuItems?.map((e) => {
                 const label = e.label
@@ -49,6 +49,7 @@ const LayoutMenuHeader = () => {
                                     onClick={() => handleClick(e.url ?? "")}
                                     align="center"
                                     gap={12}
+                                    justify={isMobile ? "start" : "center"}
                                     style={{ height: "100%" }}
                                 >
                                     {label}
@@ -81,7 +82,7 @@ const LayoutMenuHeader = () => {
                         <Flex
                             align='center'
                             gap={12}
-                            justify={"end"}
+                            justify={isMobile ? "start" : "center"}
                             className='h-full w-full'
                         >
                             {label}

@@ -36,7 +36,7 @@ export function makeStore(preloadedState: any) {
                     ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
                 },
             }),
-        devTools: process.env.NODE_ENV === 'development',
+        devTools: true,
         preloadedState,
     })
 }

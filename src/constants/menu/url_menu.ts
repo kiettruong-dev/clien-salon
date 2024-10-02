@@ -4,11 +4,11 @@ export const URL = {
 
     home: "/",
 
-    services: '/service',
-    serviceSub: '/service/:serviceName',
+    services: '/services/:slug',
+    servicesDetail: '/services/:slug/:id',
 
     products: '/products',
-    productSub: '/product/:productName',
+    productSub: '/product',
 
     about: '/about',
     contact: '/contact',

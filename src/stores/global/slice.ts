@@ -3,7 +3,7 @@ import { InitialState } from './type';
 
 
 const initialState: InitialState = {
-    isCollapsed: false,
+    isCollapsed: true,
     accessToken: "",
     isLight: true,
 }
@@ -14,12 +14,15 @@ export const globalSlice = createSlice({
         setAccessToken: (state, action) => {
             state.accessToken = action.payload
         },
+        setCollapsed: (state, action) => {
+            state.isCollapsed = action.payload
+        },
     },
     extraReducers: () => {
-       
+
     },
 });
 const { actions } = globalSlice;
-export const {  setAccessToken } = actions;
+export const { setAccessToken, setCollapsed } = actions;
 
 export default globalSlice.reducer

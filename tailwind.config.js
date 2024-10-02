@@ -14,7 +14,7 @@ export default {
       md: { max: "768px" },
       sm: { max: "640px" },
       xs: { max: "480px" },
-      "2xs": { max: "340px" },
+      "2xs": { max: "376px" },
     },
   },
   plugins: [],
