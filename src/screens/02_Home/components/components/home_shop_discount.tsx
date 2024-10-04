@@ -1,6 +1,7 @@
 import { Badge, Carousel, Divider, Flex, Image, Rate, Typography } from "antd"
 import { CustomArrow } from "../../../../components/custom_arrow"
 import { ProductData } from "../../data"
+import { formatMoney } from "../../../../utils"
 
 
 const { Text } = Typography
@@ -60,7 +61,7 @@ const HomeShopDiscount = () => {
                                     <Flex vertical>
                                         <Text style={{ fontSize: '20px', color: '#005C78' }} ellipsis>{e.name}</Text>
                                         <Flex align="center" justify="space-between">
-                                            <Text style={{ fontSize: '16px', color: '#E88D67' }}>{e.price}đ</Text>
+                                            <Text style={{ fontSize: '16px', color: '#E88D67' }}>{formatMoney(e.price)}đ</Text>
                                             <Rate style={{ fontSize: '14px' }} defaultValue={e.totalRatings} disabled ></Rate>
                                         </Flex>
                                     </Flex>

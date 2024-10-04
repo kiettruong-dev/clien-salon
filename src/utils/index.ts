@@ -11,7 +11,7 @@ export const hightLightByUrl = (menus: any, pathname: any) => {
     }
     return null;
 };
-export const formatMoney = (number: number) =>
+export const formatMoney = (number: number | undefined) =>
     Number(number)?.toLocaleString("vn", {
         minimumFractionDigits: 0,
         maximumFractionDigits: 0,

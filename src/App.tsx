@@ -13,6 +13,8 @@ import { URL } from "./constants/menu/url_menu"
 import ServiceScreen from "./screens/03_Service/service_screen"
 import PageNotFoundScreen from "./screens/00_PageNotFound/page_not_found_screen"
 import ServiceDetailScreens from "./screens/04_Service_Detail/service_detail_screens"
+import ShopProductScreens from "./screens/05_Shop_Product/shop_product_screens"
+import ProductDetailScreens from "./screens/06_Product_Detail/product_detail_screens"
 
 const App = () => {
 
@@ -29,6 +31,8 @@ const App = () => {
         <Route path={URL.home} element={<HomeScreen />} />
         <Route path={URL.services} element={<ServiceScreen />} />
         <Route path={URL.servicesDetail} element={<ServiceDetailScreens />} />
+        <Route path={URL.products} element={<ShopProductScreens />} />
+        <Route path={URL.productDetail} element={<ProductDetailScreens />} />
         <Route path="*" element={<PageNotFoundScreen />}></Route>
       </Route>
     </Routes>

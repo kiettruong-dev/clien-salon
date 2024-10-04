@@ -1,7 +1,7 @@
 import type { ThemeConfig } from "antd";
 export const themeLight: ThemeConfig = {
     token: {
-        fontFamily:'serif'
+        fontFamily: 'sans-serif'
     },
     components: {
         Menu: {
