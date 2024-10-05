@@ -83,7 +83,8 @@ const HomeShopTopRate = () => {
                         </div>
                     )}
                 </Carousel>
-            </div></>
+            </div>
+        </>
     )
 }
 

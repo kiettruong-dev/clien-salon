@@ -3,10 +3,11 @@ import { useDispatch } from 'react-redux'
 import { FLUSH, PAUSE, PERSIST, persistReducer, persistStore, PURGE, REGISTER, REHYDRATE } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import globalSlice from "./global/slice"
+import productSlice from './products/slice'
 
 
 
-const PERSISTED_KEYS: string[] = ["global"]
+const PERSISTED_KEYS: string[] = ["global", "products"]
 
 const persistConfig = {
     key: 'primary-client',
@@ -20,6 +21,7 @@ const persistedReducer = persistReducer(
     persistConfig,
     combineReducers({
         global: globalSlice,
+        products: productSlice,
 
     }),
 )

@@ -1,5 +1,5 @@
 //node_modules
-import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, Row, Space, Statistic, Steps, Typography } from "antd"
+import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, Row, Space, Statistic, Steps, Tag, Typography } from "antd"
 import { useState } from "react";
 import { CiStar } from "react-icons/ci";
 import dayjs from 'dayjs'
@@ -97,8 +97,14 @@ const ServiceDetailScreens = () => {
                 <Flex gap={10} align="end">
                   <CsText size="18px">Price:</CsText>
                   <CsText className={`${data.discountedPrice ? 'text-gray-300' : 'text-[#E88D67]'}`} delete={data.discountedPrice ? true : false} size="22px">{formatMoney(data.price)}đ</CsText>
-                  {data.discountedPrice ?
-                    <CsText className="text-[#E88D67]" size="22px">{formatMoney(data.discountedPrice)}đ</CsText> : ""
+                  {data.discountedPrice
+                    ?
+                    <Flex align="center" gap={10}>
+                      <CsText className="text-[#E88D67]" size="22px">{formatMoney(data.discountedPrice)}đ</CsText>
+                      <Tag color="gold">-{data.discount}%</Tag>
+                    </Flex>
+
+                    : ""
                   }
                 </Flex>
 
