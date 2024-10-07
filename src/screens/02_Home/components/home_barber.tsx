@@ -2,8 +2,11 @@
 import { Carousel, Image, Rate } from "antd"
 //components
 import { CustomArrow } from "../../../components/custom_arrow"
-import { BarberData } from "../data"
 import TitleHome from "../../../components/title_home"
+import { useAppDispatch } from "../../../stores"
+import { useHomeSelector } from "../../../stores/home/selector"
+import { useEffect } from "react"
+import { get_top_barber } from "../../../stores/home/actions"
 //actions
 //selector
 //function
@@ -14,10 +17,15 @@ import TitleHome from "../../../components/title_home"
 const HomeBarber = () => {
 
     // -------------------------- VAR ---------------------------
+    const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
+    const { topBarber } = useHomeSelector()
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        dispatch(get_top_barber())
+    }, [dispatch])
     // -------------------------- RENDER ------------------------ 
     // -------------------------- MAIN --------------------------
     return (
@@ -61,16 +69,15 @@ const HomeBarber = () => {
                         }
                     ]}
                 >
-                    {BarberData.map((e) =>
+                    {topBarber.map((e) =>
                         <div className="justify-center !flex items-center py-4">
                             <div className="shadow-3xl w-fit rounded-lg px-4 py-2 ">
                                 <div className="w-60 h-60 ">
                                     <Image className="rounded-md" preview={false} src={e.avatar} />
                                 </div>
                                 <div className="">
-                                    <div className="text-[32px] text-[#005C78]">{e.username}</div>
-                                    <Rate disabled defaultValue={e.rating} style={{ color: '#E88D67' }}></Rate>
-                                    <div className="text-md">Read more</div>
+                                    <div className="text-[24px] text-[#005C78]">{e.username}</div>
+                                    <Rate disabled defaultValue={e.ratings} style={{ color: '#E88D67', fontSize: '16px' }}></Rate>
                                 </div>
                             </div>
                         </div>

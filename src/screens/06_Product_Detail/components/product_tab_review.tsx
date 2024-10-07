@@ -9,18 +9,19 @@
 import { Avatar, Button, Col, Flex, List, Progress, Rate, Row } from "antd"
 import { CsText } from "../styled"
 import { CiStar } from "react-icons/ci"
-import { dataProductItem } from "../data"
+// import { dataProductItem } from "../data"
 import dayjs from "dayjs"
 import { setDialogProductReview } from "../../../stores/products/slice"
 import { useAppDispatch } from "../../../stores"
+import { useHomeSelector } from "../../../stores/home/selector"
 
 const ProductTabReview = () => {
 
     // -------------------------- VAR ---------------------------
-    const data = dataProductItem
     const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
+    const {detailProduct} = useHomeSelector()
     // -------------------------- FUNCTION ----------------------
     const handleReview = (userId: string) => {
         dispatch(setDialogProductReview(userId))
@@ -33,20 +34,20 @@ const ProductTabReview = () => {
             <Row gutter={[24, 24]} className="w-full" justify={'space-between'} align={'middle'}>
                 <Col className="items-end justify-center w-full flex" span={8}>
                     <Flex align="center" vertical gap={8}>
-                        <CsText size="40px" className="flex items-center gap-2 text-[#E88D67]" >{data.totalRatings}</CsText>
-                        <Rate className="text-[#E88D67]" allowHalf defaultValue={data.totalRatings} disabled ></Rate>
-                        <CsText size="16px" italic className="flex items-center" >{data.ratings.length} reviewer and comments</CsText>
+                        <CsText size="40px" className="flex items-center gap-2 text-[#E88D67]" >{detailProduct?.totalRatings}</CsText>
+                        <Rate className="text-[#E88D67]" allowHalf defaultValue={detailProduct?.totalRatings} disabled ></Rate>
+                        <CsText size="16px" italic className="flex items-center" >{detailProduct?.ratings.length} reviewer and comments</CsText>
                     </Flex>
                 </Col>
                 <Col span={8}>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >5<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={(8 * 100) / data.ratings.length} size="small" />
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(8 * 100) / Number(detailProduct?.ratings.length)} size="small" />
                         <CsText >8</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >4<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={(3 * 100) / data.ratings.length} size="small" />
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(3 * 100) / Number(detailProduct?.ratings.length)} size="small" />
                         <CsText >3</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
@@ -71,7 +72,7 @@ const ProductTabReview = () => {
             </Row>
             <List
                 itemLayout="horizontal"
-                dataSource={data.ratings}
+                dataSource={detailProduct?.ratings}
                 renderItem={(item, index) => (
                     <List.Item>
                         <List.Item.Meta

@@ -11,19 +11,28 @@ import ProductTabReview from "./components/product_tab_review"
 //selector
 //function
 //constants
-import { dataProductItem } from "./data"
 //styled
 import { CsText } from "./styled"
+import { useAppDispatch } from "../../stores"
+import { useHomeSelector } from "../../stores/home/selector"
+import { useEffect } from "react"
+import { get_detail_product } from "../../stores/home/actions"
+import { useParams } from "react-router-dom"
 
 
 const { Text, Paragraph } = Typography
 const ProductDetailScreens = () => {
     // -------------------------- VAR ---------------------------
-    const data = dataProductItem
+    const { productId } = useParams()
+    const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
+    const {detailProduct} = useHomeSelector()
     // -------------------------- REDUX -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
+    useEffect(()=>{
+        dispatch(get_detail_product({productId: productId as string}))
+    },[dispatch, productId])
     // -------------------------- RENDER ------------------------
     const items: TabsProps['items'] = [
         {
@@ -31,7 +40,7 @@ const ProductDetailScreens = () => {
             label: <CsText className="mt-6 mb-4" size="20px">Description</CsText>
             ,
             children: <Paragraph>
-                <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: data?.description as string }} />
+                <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: detailProduct?.description as string }} />
             </Paragraph>,
         },
         {
@@ -45,7 +54,7 @@ const ProductDetailScreens = () => {
     return (
         <div className="w-full">
             <Divider style={{ borderColor: '#005C78' }} orientation="left">
-                <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '28px' }}>{data.name}</Text>
+                <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '28px' }}>{detailProduct?.name}</Text>
             </Divider>
             <Flex className="w-full" vertical>
                 <Row gutter={[24, 24]} justify={'space-between'} align={'top'} className="w-full">

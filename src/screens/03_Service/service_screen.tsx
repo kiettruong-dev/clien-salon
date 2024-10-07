@@ -1,34 +1,61 @@
 //node_modules
-//components
-//actions
-//selector
-//function
-//constants
-//styled
-
-import { Button, Col, Divider, Flex, Image, Input, Pagination, PaginationProps, Rate, Row, Select, Tag, Typography } from "antd"
-import { options, serviceData } from "./data"
-import { formatMoney } from "../../utils"
+import { Button, Col, Divider, Empty, Flex, Image, Input, Pagination, PaginationProps, Rate, Row, Select, Tag, Typography } from "antd"
+import { useEffect, useState } from "react"
 import { IoIosSearch } from "react-icons/io"
 import { useNavigate } from "react-router-dom"
+//components
+//actions
+import { get_category_filter_service } from "../../stores/home/actions"
+//selector
+import { useAppDispatch } from "../../stores"
+import { useHomeSelector } from "../../stores/home/selector"
+//function
+import { formatMoney } from "../../utils"
+//constants
+import { options } from "./data"
+//styled
+
+
 const { Text } = Typography
 
 const ServiceScreen = () => {
 
     // -------------------------- VAR ---------------------------
     const navigate = useNavigate()
+    const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
+    const [searchValue, setSearchValue] = useState<string>("")
+    const [sortValue, setSortValue] = useState<string>("")
+    const [pageSizeValue, setPageSizeValue] = useState<number>(10)
+    const [currentValue, setCurrentValue] = useState<number>(1)
     // -------------------------- REDUX -------------------------
+    const {idCategory, listServiceByCategory, total} =useHomeSelector()
     // -------------------------- FUNCTION ----------------------
-    const onSearch = (e: any) => console.log(e.target.value);
+    const onSearch = (e: any) => setSearchValue(e.target.value);
+    const onSelect = (value: any) => setSortValue(value)
     const onShowSizeChange: PaginationProps['onShowSizeChange'] = (current, pageSize) => {
-        console.log(current, pageSize);
+        setCurrentValue(current);
+        setPageSizeValue(pageSize)
     };
     const handleClick = (id: string, category: string) => {
         const slug = category.replace(" ", "-")
         navigate(`/services/${slug}/${id}`)
     }
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        const queryParams = {
+            skip: ( currentValue - 1 ) * pageSizeValue,
+            limit: pageSizeValue, 
+            search: searchValue || undefined,     
+            sort: sortValue || undefined,     
+         
+        };
+
+        dispatch(get_category_filter_service({ 
+            categoryId: idCategory as string, 
+            queryParams 
+        }));
+    }, [idCategory, dispatch, searchValue, sortValue, currentValue, pageSizeValue]);
     // -------------------------- RENDER ------------------------ 
     // -------------------------- MAIN --------------------------
     return (
@@ -57,36 +84,44 @@ const ServiceScreen = () => {
                         (optionA?.label ?? '').toLowerCase().localeCompare((optionB?.label ?? '').toLowerCase())
                     }
                     options={options}
+                    onChange={onSelect}
                 />
             </div>
-            <Row gutter={[24, 24]} justify={'space-between'}>
-                {serviceData.map((e) =>
-
-                    <Col span={6} onClick={() => handleClick(e._id, e.category)}>
-                        <div className="w-full h-fit shadow-3xl p-5 rounded-xl cursor-pointer hover:scale-105 transition-all duration-300">
-                            <Flex vertical gap={10}>
-                                <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '20px' }}>{e.name}</Text>
-                                <Rate defaultValue={e.ratings} disabled></Rate>
-                                <Image preview={false} className="rounded-lg" src={e.images[0]}></Image>
-                                <Flex justify="space-between" align="center">
-                                    <Tag className="flex items-center gap-2 text-base" color="gold">
-                                        {e.duration} minutes
-                                    </Tag>
-                                    <Text style={{ fontSize: '18px' }}>{formatMoney(e.price)}đ</Text>
+            {listServiceByCategory.length > 0 
+                ?
+                <>
+                    <Row gutter={[24, 24]} justify={'start'}>
+                    {listServiceByCategory.map((e) =>
+                        <Col span={6} onClick={() => handleClick(e._id, e.category)}>
+                            <div className="w-full h-fit shadow-3xl p-5 rounded-xl cursor-pointer hover:scale-105 transition-all duration-300">
+                                <Flex vertical gap={10}>
+                                    <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '20px' }}>{e.name}</Text>
+                                    <Rate defaultValue={e.ratings} disabled></Rate>
+                                    <Image preview={false} className="rounded-lg" src={e.images[0]}></Image>
+                                    <Flex justify="space-between" align="center">
+                                        <Tag className="flex items-center gap-2 text-base" color="gold">
+                                            {e.duration} minutes
+                                        </Tag>
+                                        <Text style={{ fontSize: '18px' }}>{formatMoney(e.price)}đ</Text>
+                                    </Flex>
+                                    <Button style={{ background: '#005C78' }} type="primary">Booking now</Button>
                                 </Flex>
-                                <Button style={{ background: '#005C78' }} type="primary">Booking now</Button>
-                            </Flex>
-                        </div>
-                    </Col>
-                )}
-            </Row>
-            <Pagination
-                align="end"
-                showSizeChanger
-                onShowSizeChange={onShowSizeChange}
-                defaultCurrent={3}
-                total={50}
-            />
+                            </div>
+                        </Col>
+                    )}
+                                </Row>
+                                <Pagination
+                    align="end"
+                    showSizeChanger
+                    onShowSizeChange={onShowSizeChange}
+                    defaultCurrent={1}
+                    total={total}
+                                />
+                </>
+                :
+                <Empty />
+            }
+            
         </div>
     )
 }

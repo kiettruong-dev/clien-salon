@@ -327,23 +327,23 @@ export const serviceData = [
 
 export const options = [
     {
-        value: '1',
+        value: null,
         label: 'All',
     },
     {
-        value: '2',
+        value: 'priceAsc',
         label: 'Low to Hight Price',
     },
     {
-        value: '3',
+        value: 'priceDesc',
         label: 'Hight to Low Price',
     },
     {
-        value: '4',
+        value: 'nameAsc',
         label: 'Name: A to Z',
     },
     {
-        value: '5',
+        value: 'nameDesc',
         label: 'Name: Z to A',
     },
 

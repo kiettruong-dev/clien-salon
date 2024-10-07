@@ -8,7 +8,7 @@ export const URL = {
     servicesDetail: '/services/:slug/:id',
 
     products: '/products',
-    productDetail: '/products/:slug/:id',
+    productDetail: '/products/:slug/:productId',
 
     about: '/about',
     contact: '/contact',

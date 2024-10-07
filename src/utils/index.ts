@@ -16,3 +16,7 @@ export const formatMoney = (number: number | undefined) =>
         minimumFractionDigits: 0,
         maximumFractionDigits: 0,
     });
+
+export const formatSlug = (name: string) => {
+    return name.replace(" ", "-").toLowerCase()
+}

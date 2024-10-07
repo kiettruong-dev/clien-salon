@@ -4,10 +4,11 @@ import { FLUSH, PAUSE, PERSIST, persistReducer, persistStore, PURGE, REGISTER, R
 import storage from 'redux-persist/lib/storage'
 import globalSlice from "./global/slice"
 import productSlice from './products/slice'
+import homeSlice from './home/slice'
 
 
 
-const PERSISTED_KEYS: string[] = ["global", "products"]
+const PERSISTED_KEYS: string[] = ["global", "products", "home"]
 
 const persistConfig = {
     key: 'primary-client',
@@ -22,6 +23,7 @@ const persistedReducer = persistReducer(
     combineReducers({
         global: globalSlice,
         products: productSlice,
+        home: homeSlice,
 
     }),
 )

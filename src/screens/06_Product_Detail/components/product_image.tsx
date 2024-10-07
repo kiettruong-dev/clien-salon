@@ -1,5 +1,5 @@
 //node_modules
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Carousel, Col, Image, Space } from "antd"
 //components
 import { CustomArrow } from "../../../components/custom_arrow"
@@ -7,22 +7,28 @@ import { CustomArrow } from "../../../components/custom_arrow"
 //selector
 //function
 //constants
-import { dataProductItem } from "../data"
+import { useHomeSelector } from "../../../stores/home/selector"
 //styled
 
 
 const ProductImage = () => {
 
     // -------------------------- VAR ---------------------------
-    const data = dataProductItem
+    const {detailProduct} = useHomeSelector() 
+
+    const data = detailProduct
     // -------------------------- STATE -------------------------
-    const [imgThumbnail, setImgThumbnail] = useState(data.images[0])
+    const [imgThumbnail, setImgThumbnail] = useState<string>("")
     // -------------------------- REDUX -------------------------
+
     // -------------------------- FUNCTION ----------------------
     const handleImgThumbnail = (img: string) => {
         setImgThumbnail(img)
     }
     // -------------------------- EFFECT ------------------------
+    useEffect(()=>{
+        setImgThumbnail(detailProduct?.images[0] as string)
+    },[detailProduct])
     // -------------------------- RENDER ------------------------ 
     // -------------------------- MAIN --------------------------
 
@@ -65,7 +71,7 @@ const ProductImage = () => {
                     }
                 ]}
             >
-                {data.images.map((e) =>
+                {data?.images.map((e) =>
                     <div className="justify-center !flex items-center pt-3 w-full">
                         <Space className="hover:scale-105 transition-all duration-300 cursor-pointer" >
                             <Image className="rounded-md" preview={false} width={65} height={65} src={e} onClick={() => handleImgThumbnail(e)}></Image>

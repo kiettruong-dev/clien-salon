@@ -1,11 +1,17 @@
 import { Badge, Carousel, Divider, Flex, Image, Rate, Typography } from "antd"
 import { CustomArrow } from "../../../../components/custom_arrow"
-import { ProductData } from "../../data"
 import { formatMoney } from "../../../../utils"
+import { useNavigate } from "react-router-dom"
+import { ProductType } from "../../../../stores/home/type"
 
 
 const { Text } = Typography
-const HomeShopDiscount = () => {
+const HomeShopDiscount = (topDiscountProduct: {data: ProductType[]}) => {
+    const navigate = useNavigate()
+    const handleClick = (productId: string, category: string) => {
+        const slug = category.replace(" ", "-")
+        navigate(`/products/${slug}/${productId}`)
+    }
     return (
         <div>
             <Divider >
@@ -49,13 +55,13 @@ const HomeShopDiscount = () => {
                         }
                     ]}
                 >
-                    {ProductData.map((e) =>
+                    {topDiscountProduct.data.map((e) =>
                         <div className="justify-center !flex items-center py-4">
-                            <div className="w-[90%]">
+                            <div onClick={() => handleClick(e._id, e.category.name)} className="w-[90%] cursor-pointer hover:shadow-3xl rounded-2xl transition-all duration-300 hover:scale-105">
                                 <Flex vertical gap={8} className="w-full h-fit p-3 rounded-2xl">
-                                    <Badge.Ribbon text="25%" color="#E88D67">
+                                    <Badge.Ribbon text={`${e.discount}%`} color="#E88D67">
                                         <div className="w-full h-full">
-                                            <Image className="rounded-2xl" src={e.images[0]}></Image>
+                                            <Image preview={false} className="rounded-2xl" src={e.images[0]}></Image>
                                         </div>
                                     </Badge.Ribbon>
                                     <Flex vertical>
