@@ -13,12 +13,12 @@ import { ProductType } from "../../../../stores/home/type"
 //styled
 
 const { Text } = Typography
-const HomeShopTopRate = (topRateProduct: {data: ProductType[]}) => {
+const HomeShopTopRate = (topRateProduct: { data: ProductType[] }) => {
     // -------------------------- VAR ---------------------------
     const navigate = useNavigate()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
-  
+
     // -------------------------- FUNCTION ----------------------
     const handleClick = (productId: string, category: string) => {
         const slug = formatSlug(category)
@@ -75,7 +75,7 @@ const HomeShopTopRate = (topRateProduct: {data: ProductType[]}) => {
                     {topRateProduct.data.map((e) =>
                         <div className="justify-center !flex items-center py-4">
                             <div onClick={() => handleClick(e._id, e.category.name)} className="w-[90%] cursor-pointer hover:shadow-3xl rounded-2xl transition-all duration-300 hover:scale-105">
-                                <Flex vertical gap={8} className="w-full h-fit p-3 rounded-2xl">
+                                <Flex vertical gap={8} className="w-full h-full p-3 rounded-2xl">
                                     <div className="w-full h-full">
                                         <Image preview={false} className="rounded-2xl" src={e.images[0]}></Image>
                                     </div>

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { BarberType, CategoryType, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getCategoryFilterService, getDetailProduct, getTopBarber, getTopProduct } from "./fectData";
+import { BarberType, CategoryType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
+import { getAllCategoryProduct, getAllCategoryService, getCategoryFilterService, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
 
 
 interface FetchProductParams {
@@ -42,10 +42,24 @@ export const get_detail_product = createAsyncThunk<ProductType | null, {productI
         return data
     }
 );
+export const get_detail_service = createAsyncThunk<ServiceType | null, {serviceId: string}>(
+    "home/get_detail_service",
+    async ({serviceId}) => {
+        const data = await getDetailService(serviceId)
+        return data
+    }
+);
 export const get_category_filter_service = createAsyncThunk<{data: ServiceType[], total: number}, FetchProductParams>(
     "home/get_category_filter_service",
     async ({categoryId, queryParams}) => {
         const data = await getCategoryFilterService(categoryId, queryParams)
+        return data
+    }
+);
+export const get_filter_product = createAsyncThunk<{data: ProductType[], total: number, rangePrice: PriceRange}, {queryParams?: Record<string, any>}>(
+    "home/get_filter_product",
+    async ({queryParams}) => {
+        const data = await getFilterProduct(queryParams)
         return data
     }
 );

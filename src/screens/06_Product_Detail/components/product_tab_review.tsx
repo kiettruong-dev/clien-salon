@@ -21,13 +21,18 @@ const ProductTabReview = () => {
     const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
-    const {detailProduct} = useHomeSelector()
+    const { detailProduct } = useHomeSelector()
     // -------------------------- FUNCTION ----------------------
     const handleReview = (userId: string) => {
         dispatch(setDialogProductReview(userId))
     }
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------ 
+    const amountStarFive = detailProduct?.ratings.filter((e) => e.star === 5)
+    const amountStarFour = detailProduct?.ratings.filter((e) => e.star === 4)
+    const amountStarThree = detailProduct?.ratings.filter((e) => e.star === 3)
+    const amountStarTwo = detailProduct?.ratings.filter((e) => e.star === 2)
+    const amountStarOne = detailProduct?.ratings.filter((e) => e.star === 1)
     // -------------------------- MAIN --------------------------
     return (
         <Flex vertical gap={50} className="w-full">
@@ -42,28 +47,28 @@ const ProductTabReview = () => {
                 <Col span={8}>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >5<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={(8 * 100) / Number(detailProduct?.ratings.length)} size="small" />
-                        <CsText >8</CsText>
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(Number(amountStarFive?.length) * 100) / Number(detailProduct?.ratings.length)} size="small" />
+                        <CsText >{Number(amountStarFive?.length)}</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >4<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={(3 * 100) / Number(detailProduct?.ratings.length)} size="small" />
-                        <CsText >3</CsText>
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(Number(amountStarFour?.length) * 100) / Number(detailProduct?.ratings.length)} size="small" />
+                        <CsText >{Number(amountStarFour?.length)}</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >3<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={0} size="small" />
-                        <CsText >0</CsText>
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(Number(amountStarThree?.length) * 100) / Number(detailProduct?.ratings.length)} size="small" />
+                        <CsText >{Number(amountStarThree?.length)}</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >2<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={0} size="small" />
-                        <CsText >0</CsText>
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(Number(amountStarTwo?.length) * 100) / Number(detailProduct?.ratings.length)} size="small" />
+                        <CsText >{Number(amountStarTwo?.length)}</CsText>
                     </Flex>
                     <Flex align="center" gap={8}>
                         <CsText className="flex items-center gap-2" >1<CiStar size={25} /></CsText>
-                        <Progress strokeColor="#005C78" showInfo={false} percent={0} size="small" />
-                        <CsText >0</CsText>
+                        <Progress strokeColor="#005C78" showInfo={false} percent={(Number(amountStarOne?.length) * 100) / Number(detailProduct?.ratings.length)} size="small" />
+                        <CsText >{Number(amountStarOne?.length)}</CsText>
                     </Flex>
                 </Col>
                 <Col className="items-end justify-center w-full flex" span={8}>

@@ -6,7 +6,7 @@ import { ProductType } from "../../../../stores/home/type"
 
 
 const { Text } = Typography
-const HomeShopDiscount = (topDiscountProduct: {data: ProductType[]}) => {
+const HomeShopDiscount = (topDiscountProduct: { data: ProductType[] }) => {
     const navigate = useNavigate()
     const handleClick = (productId: string, category: string) => {
         const slug = category.replace(" ", "-")
@@ -58,7 +58,7 @@ const HomeShopDiscount = (topDiscountProduct: {data: ProductType[]}) => {
                     {topDiscountProduct.data.map((e) =>
                         <div className="justify-center !flex items-center py-4">
                             <div onClick={() => handleClick(e._id, e.category.name)} className="w-[90%] cursor-pointer hover:shadow-3xl rounded-2xl transition-all duration-300 hover:scale-105">
-                                <Flex vertical gap={8} className="w-full h-fit p-3 rounded-2xl">
+                                <Flex vertical gap={8} className="w-full h-full p-3 rounded-2xl">
                                     <Badge.Ribbon text={`${e.discount}%`} color="#E88D67">
                                         <div className="w-full h-full">
                                             <Image preview={false} className="rounded-2xl" src={e.images[0]}></Image>

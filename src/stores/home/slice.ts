@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_category_filter_service, get_detail_product, get_top_barber, get_top_product } from "./actions";
+import { get_all_category_product, get_all_category_service, get_category_filter_service, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
 
 
 
@@ -12,9 +12,13 @@ const initialState: InitialState = {
     topRateProduct: [],
     isLoading: false,
     detailProduct: null,
+    detailService: null,
     idCategory:"",
     listServiceByCategory: [],
-    total: 0
+    total: 0,
+    priceMax: 0,
+    priceMin: 0,
+    listProduct: []
 
 
 }
@@ -88,6 +92,29 @@ export const homeSlice = createSlice({
             state.isLoading = false
         })
         builder.addCase(get_category_filter_service.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_detail_service.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_detail_service.fulfilled, (state, actions) => {
+            state.detailService = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_detail_service.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_filter_product.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_filter_product.fulfilled, (state, actions) => {
+            state.listProduct = actions.payload.data
+            state.total = actions.payload.total
+            state.priceMin = actions.payload.rangePrice.min
+            state.priceMax = actions.payload.rangePrice.max
+            state.isLoading = false
+        })
+        builder.addCase(get_filter_product.rejected, (state) => {
             state.isLoading = false
         })
     },

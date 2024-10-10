@@ -4,49 +4,19 @@ export const CategoryProductData = [
         image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725464035/categoryProduct/rotct2a6gg2lz2v11zoq.png'
     },
     {
-        name: 'Wax',
+        name: 'Hair waxx',
         image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
     },
-    {
-        name: 'test1',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725464035/categoryProduct/rotct2a6gg2lz2v11zoq.png'
-    },
-    {
-        name: 'Test2',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-
 ]
 export const BrandProductData = [
     {
-        name: 'Cleanser',
+        name: 'samsung',
+        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
+    },
+    {
+        name: 'apple',
         image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725464035/categoryProduct/rotct2a6gg2lz2v11zoq.png'
     },
-    {
-        name: 'Wax',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-    {
-        name: 'test1',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725464035/categoryProduct/rotct2a6gg2lz2v11zoq.png'
-    },
-    {
-        name: 'Test2',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-    {
-        name: 'Test2',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-    {
-        name: 'Test2',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-    {
-        name: 'Test2',
-        image: 'http://res.cloudinary.com/dorgabvz8/image/upload/v1725463261/categoryProduct/pimtqmnjlxwevjizksce.png'
-    },
-
 ]
 
 export const productData = [
@@ -348,23 +318,23 @@ export const productData = [
 
 export const options = [
     {
-        value: '1',
+        value: null,
         label: 'All',
     },
     {
-        value: '2',
+        value: 'priceAsc',
         label: 'Low to Hight Price',
     },
     {
-        value: '3',
+        value: 'priceDesc',
         label: 'Hight to Low Price',
     },
     {
-        value: '4',
+        value: 'nameAsc',
         label: 'Name: A to Z',
     },
     {
-        value: '5',
+        value: 'nameDesc',
         label: 'Name: Z to A',
     },
 

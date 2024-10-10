@@ -8,18 +8,34 @@
 
 import { Carousel, Flex, Image, Rate, Typography } from "antd"
 import { CustomArrow } from "../../../components/custom_arrow"
-import { ProductData } from "../../02_Home/data"
-import { formatMoney } from "../../../utils"
+import { formatMoney, formatSlug } from "../../../utils"
+import { useAppDispatch } from "../../../stores"
+import { useHomeSelector } from "../../../stores/home/selector"
+import { useEffect } from "react"
+import { get_filter_product } from "../../../stores/home/actions"
+import { useNavigate, useParams } from "react-router-dom"
 
 const { Text } = Typography
-const ProductOther = () => {
+const ProductOther = ({ category }: { category: string }) => {
 
     // -------------------------- VAR ---------------------------
+    const { productId } = useParams()
+    const dispatch = useAppDispatch()
+    const navigate = useNavigate()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
+    const { listProduct } = useHomeSelector()
     // -------------------------- FUNCTION ----------------------
+    const handleClick = (id: string, category: string) => {
+        const slug = formatSlug(category)
+        navigate(`/products/${slug}/${id}`)
+    }
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        dispatch(get_filter_product({ queryParams: { category: category } }))
+    }, [category, dispatch])
     // -------------------------- RENDER ------------------------ 
+    const filterProduct = listProduct.filter((e) => e._id !== productId)
     // -------------------------- MAIN --------------------------
     return (
         <div className="w-full">
@@ -61,10 +77,10 @@ const ProductOther = () => {
                 ]}
             >
 
-                {ProductData.map((e) =>
+                {filterProduct.map((e) =>
                     <div className="justify-center !flex items-center py-4">
-                        <div className="w-[90%] cursor-pointer hover:shadow-3xl rounded-2xl transition-all duration-300 hover:scale-105">
-                            <Flex vertical gap={8} className="w-full h-fit p-3 rounded-2xl">
+                        <div onClick={() => handleClick(e._id, e.category.name)} className="w-[90%] cursor-pointer hover:shadow-3xl rounded-2xl transition-all duration-300 hover:scale-105">
+                            <Flex vertical gap={8} className="w-full h-full p-3 rounded-2xl">
                                 <div className="w-full h-full">
                                     <Image preview={false} className="rounded-2xl" src={e.images[0]}></Image>
                                 </div>

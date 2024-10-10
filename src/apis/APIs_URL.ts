@@ -9,6 +9,8 @@ export const API_URL = {
     TOP_BARBER: '/barbers/top',
     TOP_PRODUCT: '/products/top',
     DETAIL_PRODUCT: '/products',
-    CATEGORY_FILTER_SERVICE: '/services'
+    SHOP_PRODUCT: '/products',
+    CATEGORY_FILTER_SERVICE: '/services',
+    DETAIL_SERVICE: '/services/category'
 
 }

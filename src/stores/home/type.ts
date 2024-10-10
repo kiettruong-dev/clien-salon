@@ -2,6 +2,11 @@ export enum Status {
     ACTIVE = 'active',
     INACTIVATE = 'inactivate'
 }
+
+export interface PriceRange {
+        min: number,
+        max: number
+    }
 export interface CategoryType {
     _id: string,
     name: string,
@@ -36,7 +41,7 @@ export interface RatingType {
 export interface ServiceType {
     _id: string;
     name: string;
-    category: string;
+    category: CategoryType;
     type: string;
     duration: number; 
     price: number; 
@@ -91,6 +96,10 @@ export interface InitialState {
     topRateProduct: ProductType[],
     topDiscountProduct: ProductType[],
     detailProduct: ProductType | null,
+    detailService: ServiceType | null,
     listServiceByCategory: ServiceType[]
     total: number
+    priceMax: number,
+    priceMin: number,
+    listProduct: ProductType[]
 }

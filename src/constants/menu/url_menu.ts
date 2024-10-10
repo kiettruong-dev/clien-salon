@@ -5,7 +5,7 @@ export const URL = {
     home: "/",
 
     services: '/services/:slug',
-    servicesDetail: '/services/:slug/:id',
+    servicesDetail: '/services/:slug/:serviceId',
 
     products: '/products',
     productDetail: '/products/:slug/:productId',

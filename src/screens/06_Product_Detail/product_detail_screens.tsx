@@ -26,13 +26,13 @@ const ProductDetailScreens = () => {
     const { productId } = useParams()
     const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
-    const {detailProduct} = useHomeSelector()
+    const { detailProduct } = useHomeSelector()
     // -------------------------- REDUX -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
-    useEffect(()=>{
-        dispatch(get_detail_product({productId: productId as string}))
-    },[dispatch, productId])
+    useEffect(() => {
+        dispatch(get_detail_product({ productId: productId as string }))
+    }, [dispatch, productId])
     // -------------------------- RENDER ------------------------
     const items: TabsProps['items'] = [
         {
@@ -67,7 +67,7 @@ const ProductDetailScreens = () => {
             <Divider>
                 <Text style={{ fontSize: '14px', color: '#E88D67', fontFamily: 'Roboto', fontWeight: '600', letterSpacing: '4px' }}>OTHER CUSTOMER ALSO BUY</Text>
             </Divider>
-            <ProductOther />
+            <ProductOther category={detailProduct?.category.name as string} />
         </div >
     )
 

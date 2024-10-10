@@ -1,6 +1,6 @@
 //node_modules
 import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, Row, Space, Statistic, Steps, Tag, Typography } from "antd"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CiStar } from "react-icons/ci";
 import dayjs from 'dayjs'
 //components
@@ -10,9 +10,12 @@ import { CustomArrow } from "../../components/custom_arrow";
 //function
 import { formatMoney } from "../../utils";
 //constants
-import { dataServiceItem } from "./data";
 //styled
 import { CsText } from "./styled";
+import { useAppDispatch } from "../../stores";
+import { get_detail_service } from "../../stores/home/actions";
+import { useParams } from "react-router-dom";
+import { useHomeSelector } from "../../stores/home/selector";
 
 
 
@@ -22,9 +25,12 @@ const ServiceDetailScreens = () => {
 
 
   // -------------------------- VAR ---------------------------
-  const data = dataServiceItem
+  const {serviceId} = useParams()
+  const dispatch = useAppDispatch()
+  const {detailService} = useHomeSelector()
+
   // -------------------------- STATE -------------------------
-  const [imgThumbnail, setImgThumbnail] = useState(data.images[0])
+  const [imgThumbnail, setImgThumbnail] = useState<string>("")
   // -------------------------- REDUX -------------------------
   // -------------------------- FUNCTION ----------------------
   const handleImgThumbnail = (img: string) => {
@@ -35,12 +41,18 @@ const ServiceDetailScreens = () => {
 
   };
   // -------------------------- EFFECT ------------------------
+  useEffect(()=>{
+    dispatch(get_detail_service({serviceId: serviceId as string}))
+  },[dispatch, serviceId])
+  useEffect(()=>{
+    setImgThumbnail(detailService?.images[0] as string)
+},[detailService])
   // -------------------------- RENDER ------------------------ 
   // -------------------------- MAIN --------------------------
   return (
     <div className="w-full">
       <Divider style={{ borderColor: '#005C78' }} orientation="left">
-        <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '28px' }}>{data.name}</Text>
+        <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '28px' }}>{detailService?.name}</Text>
       </Divider>
       <Flex className="w-full" vertical>
         <Row gutter={[24, 24]} justify={'space-between'} align={'top'} className="w-full">
@@ -82,7 +94,7 @@ const ServiceDetailScreens = () => {
                 }
               ]}
             >
-              {data.images.map((e) =>
+              {detailService?.images.map((e) =>
                 <div className="justify-center !flex items-center pt-3 w-full">
                   <Space className="hover:scale-105 transition-all duration-300 cursor-pointer" >
                     <Image className="rounded-md" preview={false} width={65} height={65} src={e} onClick={() => handleImgThumbnail(e)}></Image>
@@ -96,12 +108,12 @@ const ServiceDetailScreens = () => {
               <Flex justify="space-between" align="center" >
                 <Flex gap={10} align="end">
                   <CsText size="18px">Price:</CsText>
-                  <CsText className={`${data.discountedPrice ? 'text-gray-300' : 'text-[#E88D67]'}`} delete={data.discountedPrice ? true : false} size="22px">{formatMoney(data.price)}đ</CsText>
-                  {data.discountedPrice
+                  <CsText className={`${detailService?.discountedPrice ? 'text-gray-300' : 'text-[#E88D67]'}`} delete={detailService?.discountedPrice ? true : false} size="22px">{formatMoney(detailService?.price)}đ</CsText>
+                  {detailService?.discountedPrice
                     ?
                     <Flex align="center" gap={10}>
-                      <CsText className="text-[#E88D67]" size="22px">{formatMoney(data.discountedPrice)}đ</CsText>
-                      <Tag color="gold">-{data.discount}%</Tag>
+                      <CsText className="text-[#E88D67]" size="22px">{formatMoney(detailService.discountedPrice)}đ</CsText>
+                      <Tag color="gold">-{detailService.discount}%</Tag>
                     </Flex>
 
                     : ""
@@ -109,26 +121,26 @@ const ServiceDetailScreens = () => {
                 </Flex>
 
 
-                <CsText className="flex items-center gap-2" size="22px">{data.ratings} / {data.ratings}<CiStar size={25} /></CsText>
+                <CsText className="flex items-center gap-2" size="22px">{detailService?.ratings} / {detailService?.ratings}<CiStar size={25} /></CsText>
               </Flex>
               <Flex gap={10} align="end">
                 <CsText size="18px">Duration:</CsText>
-                <CsText size="22px">{data.duration} minutes</CsText>
+                <CsText size="22px">{detailService?.duration} minutes</CsText>
 
               </Flex>
               <Flex gap={10} align="end">
                 <CsText size="18px">Discount:</CsText>
-                <CsText size="22px">{data.discount}%</CsText>
+                <CsText size="22px">{detailService?.discount}%</CsText>
               </Flex>
               <Flex gap={10} align="end">
                 <CsText size="18px">Expiration date:</CsText>
                 <Countdown
                   valueStyle={{ fontSize: '22px' }}
-                  value={data?.endDate ? dayjs(data.endDate).valueOf() : 0}
+                  value={detailService?.endDate ? dayjs(detailService.endDate).valueOf() : 0}
                   onFinish={onFinish} format='D day, HH:mm:ss' />
               </Flex>
               <Paragraph ellipsis={{ rows: 5 }}>
-                <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: data?.description as string }} />
+                <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: detailService?.description as string }} />
               </Paragraph>
             </Flex>
             <Button className="w-full" type="primary">Booking Now</Button>
