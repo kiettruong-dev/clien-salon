@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import store from './stores/index.ts';
 import configAxios from './apis/config.ts';
 import { AuthProvider } from './context/auth.tsx';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const GlobalHooks = ({ children }: { children: React.ReactElement | null }) => {
   configAxios();
@@ -31,9 +32,12 @@ const InnerProviders = ({ children }: { children: React.ReactNode }) => {
           component: themeLight,
         }}
       >
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+        <GoogleOAuthProvider clientId={import.meta.env.VITE_CLIENT_ID_GOOGLE}>
+          <AuthProvider>
+            {children}
+
+          </AuthProvider>
+        </GoogleOAuthProvider>
       </ThemeProvider>
     </ConfigProvider>
   );

@@ -1,6 +1,8 @@
+
 export const URL = {
     notFound: "not-found",
     login: "/login",
+    register: "/register",
 
     home: "/",
 

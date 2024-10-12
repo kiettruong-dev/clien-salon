@@ -38,7 +38,7 @@ const LayoutRoot = () => {
             <Content className='w-full'>
                 <Flex vertical style={{ width: '100%' }} align='center'>
                     <HeaderPage />
-                    {isLoginPage === "login" ? <></> : <SliderScreen />}
+                    {isLoginPage === "login" || isLoginPage === "register" ? <></> : <SliderScreen />}
                     <Container width={LAYOUT_WIDTH}>
                         <ContainerBody>
                             <Outlet></Outlet>

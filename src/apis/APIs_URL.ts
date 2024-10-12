@@ -1,16 +1,19 @@
 export const API_URL = {
     //auth
-    // LOGIN: "/login",
-    // LOGOUT: "/logout",
-    // GET_USER: "/get-user",
+    REGISTER: "/register",
+    OTP: "/send-otp",
+    LOGIN: "/login",
+    LOGIN_GOOGLE: "/login/google",
+    LOGOUT: "/logout",
+    GET_USER: "/get-user",
     //home
-    ALL_CATEGORY_SERVICE: '/category/services',
-    ALL_CATEGORY_PRODUCT: '/category/products',
-    TOP_BARBER: '/barbers/top',
-    TOP_PRODUCT: '/products/top',
-    DETAIL_PRODUCT: '/products',
-    SHOP_PRODUCT: '/products',
-    CATEGORY_FILTER_SERVICE: '/services',
-    DETAIL_SERVICE: '/services/category'
+    ALL_CATEGORY_SERVICE: 'client/category/services',
+    ALL_CATEGORY_PRODUCT: 'client/category/products',
+    TOP_BARBER: 'client/barbers/top',
+    TOP_PRODUCT: 'client/products/top',
+    DETAIL_PRODUCT: 'client/products',
+    SHOP_PRODUCT: 'client/products',
+    CATEGORY_FILTER_SERVICE: 'client/services',
+    DETAIL_SERVICE: 'client/services/category'
 
 }

@@ -10,3 +10,9 @@
     scrollbar-width: none;
 
 }
+
+:where(.css-dev-only-do-not-override-15gf8h8)[class^="ant-otp"],
+:where(.css-dev-only-do-not-override-15gf8h8)[class*=" ant-otp"] {
+    font-size: 20px !important;
+
+}

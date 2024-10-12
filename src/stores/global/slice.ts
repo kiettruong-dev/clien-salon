@@ -6,6 +6,7 @@ const initialState: InitialState = {
     isCollapsed: true,
     accessToken: "",
     isLight: true,
+    dialogOTP: null
 }
 export const globalSlice = createSlice({
     name: "global",
@@ -17,12 +18,15 @@ export const globalSlice = createSlice({
         setCollapsed: (state, action) => {
             state.isCollapsed = action.payload
         },
+        setDialogOTP: (state, action) => {
+            state.dialogOTP = action.payload
+        }
     },
     extraReducers: () => {
 
     },
 });
 const { actions } = globalSlice;
-export const { setAccessToken, setCollapsed } = actions;
+export const { setAccessToken, setCollapsed, setDialogOTP } = actions;
 
 export default globalSlice.reducer
