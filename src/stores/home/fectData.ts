@@ -52,7 +52,7 @@ export const getDetailProduct = async (productId: string): Promise<ProductType |
         return null
     }
 }
-export const getCategoryFilterService = async (productId: string, queryParams?: Record<string, any>): Promise<{data: ServiceType[], total: number}> => {
+export const getCategoryFilterService = async (productId: string, queryParams?: Record<string, any>): Promise<{ data: ServiceType[], total: number }> => {
     try {
         const res = await clientApi.get_category_filter_service(productId, queryParams)
         return {
@@ -67,7 +67,7 @@ export const getCategoryFilterService = async (productId: string, queryParams?: 
         }
     }
 }
-export const getFilterProduct = async (queryParams?: Record<string, any>): Promise<{data: ProductType[], total: number, rangePrice: PriceRange}> => {
+export const getFilterProduct = async (queryParams?: Record<string, any>): Promise<{ data: ProductType[], total: number, rangePrice: PriceRange }> => {
     try {
         const res = await clientApi.get_filter_product(queryParams)
         return {
@@ -97,5 +97,14 @@ export const getDetailService = async (serviceId: string): Promise<ServiceType |
     } catch (error) {
         console.log(error)
         return null
+    }
+}
+export const getBarberSkill = async (typeService: string): Promise<BarberType[]> => {
+    try {
+        const res = await clientApi.get_barber_skill(typeService)
+        return res
+    } catch (error) {
+        console.log(error)
+        return []
     }
 }

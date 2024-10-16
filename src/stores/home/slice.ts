@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_category_filter_service, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
+import { get_all_category_product, get_all_category_service, get_barber_skill, get_category_filter_service, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
 
 
 
@@ -8,17 +8,19 @@ const initialState: InitialState = {
     categoryService: [],
     categoryProduct: [],
     topBarber: [],
+    barberSkill: [],
     topDiscountProduct: [],
     topRateProduct: [],
     isLoading: false,
     detailProduct: null,
     detailService: null,
-    idCategory:"",
+    idCategory: "",
     listServiceByCategory: [],
     total: 0,
     priceMax: 0,
     priceMin: 0,
-    listProduct: []
+    listProduct: [],
+    appointment: ""
 
 
 }
@@ -29,6 +31,9 @@ export const homeSlice = createSlice({
     reducers: {
         setIdCategory: (state, actions) => {
             state.idCategory = actions.payload
+        },
+        setAppointment: (state, actions) => {
+            state.appointment = actions.payload
         }
     },
     extraReducers: (builder) => {
@@ -117,10 +122,20 @@ export const homeSlice = createSlice({
         builder.addCase(get_filter_product.rejected, (state) => {
             state.isLoading = false
         })
+        builder.addCase(get_barber_skill.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_barber_skill.fulfilled, (state, actions) => {
+            state.barberSkill = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_barber_skill.rejected, (state) => {
+            state.isLoading = false
+        })
     },
 })
 const { actions } = homeSlice;
- 
-export const { setIdCategory } = actions;
+
+export const { setIdCategory, setAppointment } = actions;
 
 export default homeSlice.reducer

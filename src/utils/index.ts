@@ -20,3 +20,36 @@ export const formatMoney = (number: number | undefined) =>
 export const formatSlug = (name: string) => {
     return name.replace(" ", "-").toLowerCase()
 }
+
+// export const generateTimeSlots = (startHour: number, endHour: number, intervalMinutes: number) => {
+//     const timeSlots = [];
+//     const currentTime = new Date();
+
+//     currentTime.setHours(startHour, 0, 0, 0); // Bắt đầu từ 8h sáng
+//     const endTime = new Date();
+//     endTime.setHours(endHour, 0, 0, 0); // Kết thúc lúc 9h tối
+
+//     while (currentTime < endTime) {
+//         const hours = currentTime.getHours();
+//         const minutes = currentTime.getMinutes().toString().padStart(2, '0');
+//         timeSlots.push(`${hours}:${minutes}`);
+//         currentTime.setMinutes(currentTime.getMinutes() + intervalMinutes); // Tăng 30 phút
+//     }
+
+//     return timeSlots;
+// }
+export const generateTimeSlots = (start: number, end: number) => {
+    const slots = [];
+    let currentTime = start;
+
+    while (currentTime <= end) {
+        const hours = Math.floor(currentTime / 60);
+        const minutes = currentTime % 60;
+        slots.push(
+            `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+        );
+        currentTime += 30; // Mỗi khung giờ cách nhau 30 phút
+    }
+
+    return slots;
+};

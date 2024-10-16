@@ -12,6 +12,9 @@ export const URL = {
     products: '/products',
     productDetail: '/products/:slug/:productId',
 
+    manager: '/manager/:userId',
+    booking: '/booking',
+
     about: '/about',
     contact: '/contact',
     predict: '/predict'

@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { BarberType, CategoryType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getCategoryFilterService, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
+import { getAllCategoryProduct, getAllCategoryService, getBarberSkill, getCategoryFilterService, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
 
 
 interface FetchProductParams {
     categoryId: string;
-    queryParams?: Record<string, any>; 
+    queryParams?: Record<string, any>;
 }
 export const get_all_category_service = createAsyncThunk<CategoryType[]>(
     "home/get_all_category_service",
@@ -35,31 +35,40 @@ export const get_top_product = createAsyncThunk<ProductTop>(
         return data
     }
 );
-export const get_detail_product = createAsyncThunk<ProductType | null, {productId: string}>(
+export const get_detail_product = createAsyncThunk<ProductType | null, { productId: string }>(
     "home/get_detail_product",
-    async ({productId}) => {
+    async ({ productId }) => {
         const data = await getDetailProduct(productId)
         return data
     }
 );
-export const get_detail_service = createAsyncThunk<ServiceType | null, {serviceId: string}>(
+export const get_detail_service = createAsyncThunk<ServiceType | null, { serviceId: string }>(
     "home/get_detail_service",
-    async ({serviceId}) => {
+    async ({ serviceId }) => {
         const data = await getDetailService(serviceId)
         return data
     }
 );
-export const get_category_filter_service = createAsyncThunk<{data: ServiceType[], total: number}, FetchProductParams>(
+export const get_category_filter_service = createAsyncThunk<{ data: ServiceType[], total: number }, FetchProductParams>(
     "home/get_category_filter_service",
-    async ({categoryId, queryParams}) => {
+    async ({ categoryId, queryParams }) => {
         const data = await getCategoryFilterService(categoryId, queryParams)
         return data
     }
 );
-export const get_filter_product = createAsyncThunk<{data: ProductType[], total: number, rangePrice: PriceRange}, {queryParams?: Record<string, any>}>(
+export const get_filter_product = createAsyncThunk<{ data: ProductType[], total: number, rangePrice: PriceRange }, { queryParams?: Record<string, any> }>(
     "home/get_filter_product",
-    async ({queryParams}) => {
+    async ({ queryParams }) => {
         const data = await getFilterProduct(queryParams)
+        return data
+    }
+);
+
+export const get_barber_skill = createAsyncThunk<BarberType[], { typeService: string }>(
+    "home/get_barber_skill",
+    async ({ typeService }) => {
+        console.log('typeService: ', typeService);
+        const data = await getBarberSkill(typeService)
         return data
     }
 );

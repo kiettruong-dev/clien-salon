@@ -1,6 +1,6 @@
 //node_modules
 import { Route, Routes, useLocation } from "react-router-dom"
-import { useEffect } from "react"
+import { useContext, useEffect } from "react"
 //components
 import LayoutRoot from "./layout/layout_root"
 import HomeScreen from "./screens/02_Home/home_screen"
@@ -16,17 +16,30 @@ import RegisterScreen from "./screens/00_Register/register_screen"
 //function
 //constants
 import { URL } from "./constants/menu/url_menu"
+import { useAppDispatch } from "./stores"
+import { AuthContext } from "./context/auth"
+import { get_user } from "./stores/global/actions"
+import LayoutUnSlider from "./layout/layout_unslider"
+import LayoutSlider from "./layout/layout_slider"
+import ManagerScreen from "./screens/07_Manager/manager_screen"
+import BookingServiceScreen from "./screens/08_Booking_Service/booking_service_screen"
 //styled
 
 
 const App = () => {
 
   // -------------------------- VAR ---------------------------
+  const dispatch = useAppDispatch()
   const location = useLocation()
   // -------------------------- STATE -------------------------
+  const { isUser } = useContext(AuthContext)
   // -------------------------- REDUX -------------------------
   // -------------------------- FUNCTION ----------------------
   // -------------------------- EFFECT ------------------------
+  useEffect(() => {
+
+    dispatch(get_user())
+  }, [isUser])
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [location.pathname])
@@ -35,15 +48,26 @@ const App = () => {
   return (
     <Routes>
       <Route path="/" element={<LayoutRoot />}>
-        <Route path={URL.login} element={<LoginScreen />} />
-        <Route path={URL.register} element={<RegisterScreen />} />
-        <Route path={URL.home} element={<HomeScreen />} />
-        <Route path={URL.services} element={<ServiceScreen />} />
-        <Route path={URL.servicesDetail} element={<ServiceDetailScreens />} />
-        <Route path={URL.products} element={<ShopProductScreens />} />
-        <Route path={URL.productDetail} element={<ProductDetailScreens />} />
-        <Route path="*" element={<PageNotFoundScreen />}></Route>
+        <Route path="/" element={<LayoutSlider />} >
+
+          <Route path={URL.home} element={<HomeScreen />} />
+          <Route path={URL.products} element={<ShopProductScreens />} />
+          <Route path={URL.services} element={<ServiceScreen />} />
+        </Route>
+        <Route path="/" element={<LayoutUnSlider />} >
+
+          <Route path={URL.login} element={<LoginScreen />} />
+          <Route path={URL.register} element={<RegisterScreen />} />
+          <Route path={URL.manager} element={<ManagerScreen />} />
+          <Route path={URL.servicesDetail} element={<ServiceDetailScreens />} />
+          <Route path={URL.productDetail} element={<ProductDetailScreens />} />
+          <Route path={URL.booking} element={<BookingServiceScreen />} />
+          <Route path="*" element={<PageNotFoundScreen />}></Route>
+        </Route>
+
+
       </Route>
+
     </Routes>
   )
 }

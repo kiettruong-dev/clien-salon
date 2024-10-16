@@ -10,10 +10,10 @@ import { useGoogleLogin } from "@react-oauth/google";
 
 
 interface AuthContextType {
-    login: (username: string, password: string) => void;
+    login: (username: string, password: string, service: string) => void;
     logout: () => void;
     loginGoogle: () => void,
-    isLogin: boolean;
+    isUser: boolean;
 
 }
 
@@ -22,7 +22,7 @@ export const AuthContext = createContext<AuthContextType>({
     login: () => null,
     logout: () => null,
     loginGoogle: () => null,
-    isLogin: false,
+    isUser: false,
 
 })
 
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const navigate = useNavigate()
     const { accessToken } = useGlobalSelector()
     const dispatch = useAppDispatch()
-    const [isLogin, setIsLogin] = useState(!!accessToken)
+    const [isUser, setIsUser] = useState(!!accessToken)
     const [messageApi, contextHolder] = message.useMessage();
 
     const loginGoogle = useGoogleLogin({
@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             try {
                 const result = await clientApi.login_google(tokenResponse.access_token as string)
                 dispatch(setAccessToken(result.accessToken))
-                setIsLogin(true)
+                setIsUser(true)
                 navigate(URL.home, { replace: true });
 
             } catch (error) {
@@ -60,16 +60,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
 
-    const login = async (username: string, password: string) => {
+    const login = async (username: string, password: string, service: string) => {
         try {
             messageApi.open({
                 type: 'loading',
                 content: 'Loading...',
                 duration: 1.2,
             });
-            const rs = await clientApi.login(username, password)
+            const rs = await clientApi.login(username, password, service)
             dispatch(setAccessToken(rs.accessToken))
-            setIsLogin(true)
+            setIsUser(true)
             messageApi.destroy()
             message.success("Login success")
             navigate(URL.home, { replace: true });
@@ -94,20 +94,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     }
     const logout = async () => {
-        // await authApi.logout()
-        // localStorage.removeItem("persist:primary-client");
-        // navigate(URL.login, { replace: true });
-        // setIsLogin(false);
+        await clientApi.logout()
+        localStorage.removeItem("persist:primary-client");
+        dispatch(setAccessToken(""))
+        setIsUser(false);
     };
     return (
-        <AuthContext.Provider value={{ login, logout, isLogin, loginGoogle }}>
+        <AuthContext.Provider value={{ login, logout, isUser, loginGoogle }}>
             {children}
             {contextHolder}
-            {/*{!isLogin || !accessToken ?
-                <LoginScreen />
-                :
-                children
-            } */}
         </AuthContext.Provider>
     )
 }

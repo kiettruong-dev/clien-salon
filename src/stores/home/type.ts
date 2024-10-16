@@ -4,9 +4,9 @@ export enum Status {
 }
 
 export interface PriceRange {
-        min: number,
-        max: number
-    }
+    min: number,
+    max: number
+}
 export interface CategoryType {
     _id: string,
     name: string,
@@ -42,26 +42,26 @@ export interface ServiceType {
     _id: string;
     name: string;
     category: CategoryType;
-    type: string;
-    duration: number; 
-    price: number; 
-    discountedPrice: number; 
-    discount: number; 
-    description: string; 
-    images: string[]; 
-    ratings: number; 
-    status: Status; 
+    type: CategoryType;
+    duration: number;
+    price: number;
+    discountedPrice: number;
+    discount: number;
+    description: string;
+    images: string[];
+    ratings: number;
+    status: Status;
     barbers: [
         {
             _id: string,
             name: string
         }
-    ]; 
-    customer: number; 
-    endDate: string | null; 
-    createdAt: string; 
-    updatedAt: string; 
-   
+    ];
+    customer: number;
+    endDate: string | null;
+    createdAt: string;
+    updatedAt: string;
+
 }
 export interface ProductType {
     _id: string,
@@ -83,8 +83,8 @@ export interface ProductType {
     updatedAt: string,
 }
 export interface ProductTop {
-    topProducts: ProductType[];         
-    discountProducts: ProductType[];     
+    topProducts: ProductType[];
+    discountProducts: ProductType[];
 }
 
 export interface InitialState {
@@ -102,4 +102,6 @@ export interface InitialState {
     priceMax: number,
     priceMin: number,
     listProduct: ProductType[]
+    appointment: string,
+    barberSkill: BarberType[]
 }

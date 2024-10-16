@@ -8,7 +8,7 @@ import homeSlice from './home/slice'
 
 
 
-const PERSISTED_KEYS: string[] = ["global", "products", "home"]
+const PERSISTED_KEYS: string[] = ["global"]
 
 const persistConfig = {
     key: 'primary-client',

@@ -116,11 +116,14 @@ const RegisterScreen = () => {
                                 },
                             ]}
                         >
-                            <Input onKeyPress={(event) => {
-                                if (!/[0-9]/.test(event.key)) {
-                                    event.preventDefault(); // Chặn các ký tự không phải số
-                                }
-                            }} inputMode="numeric" maxLength={10} prefix={<AiOutlinePhone size={20} />} size="large" placeholder="Enter your phone number" />
+                            <Input
+                                onKeyPress={(event) => {
+                                    if (!/[0-9]/.test(event.key)) {
+                                        event.preventDefault(); // Chặn các ký tự không phải số
+                                    }
+                                }}
+                                inputMode="numeric"
+                                maxLength={10} prefix={<AiOutlinePhone size={20} />} size="large" placeholder="Enter your phone number" />
                         </Form.Item>
                         <Form.Item
                             name="password"

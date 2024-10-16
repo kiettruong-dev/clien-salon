@@ -43,14 +43,40 @@ const send_otp = async (email: string, username: string) => {
     const { data } = await axios.post(API_URL.OTP, { email, username })
     return data
 }
-const login = async (username: string, password: string) => {
-    const { data } = await axios.post(API_URL.LOGIN, { username, password }, { withCredentials: true, })
+const login = async (username: string, password: string, service: string) => {
+    const { data } = await axios.post(API_URL.LOGIN, { username, password, service }, { withCredentials: true, })
     return data
 }
 const login_google = async (accessGoogleToken: string) => {
     const { data } = await axios.post(API_URL.LOGIN_GOOGLE, { access: accessGoogleToken }, { withCredentials: true, })
     return data
 }
+const update_password = async (oldPassword: string, newPassword: string) => {
+    const { data } = await axios.post(API_URL.UPDATE_PASSWORD, { oldPassword, newPassword }, { withCredentials: true, })
+    return data
+}
+const update_profile = async (dataProfile: any) => {
+    const { data } = await axios.post(API_URL.UPDATE_PROFILE, dataProfile)
+    return data
+}
+
+const get_user = async () => {
+    const { data } = await axios.get(API_URL.GET_USER)
+    return data
+}
+
+
+const appointment_create = async (dataProfile: any) => {
+    const { data } = await axios.post(API_URL.APPOINTMENT, dataProfile)
+    return data
+}
+
+const get_barber_skill = async (typeService: string) => {
+    const { data } = await axios.get(API_URL.BARBER_SKILL, { params: { typeService } })
+    return data
+}
+const logout = () => (axios.get(API_URL.LOGOUT, { withCredentials: true }))
+
 export const clientApi = {
     get_all_category_product,
     get_top_barber,
@@ -63,5 +89,11 @@ export const clientApi = {
     register,
     send_otp,
     login,
-    login_google
+    login_google,
+    get_user,
+    logout,
+    update_password,
+    update_profile,
+    appointment_create,
+    get_barber_skill
 }

@@ -1,25 +1,70 @@
-import { Avatar, Badge, Button, Col, Grid, Image, Typography } from 'antd'
+import { Avatar, Badge, Button, Col, Dropdown, Grid, Image, MenuProps, Typography } from 'antd'
 import logoBlack from '../../assets/logo-black.png'
 import { BsHandbag } from "react-icons/bs";
 import LayoutMenuHeader from './components/layout_menu_header'
-import { ContainerHeard, CsLogo } from '../styled'
+import { ContainerHeard, CsLogo, CsText } from '../styled'
 import DrawerPage from './drawer_page';
 import { FaBarsStaggered } from "react-icons/fa6";
 import { setCollapsed } from '../../stores/global/slice';
 import { useAppDispatch } from '../../stores';
 import { useGlobalSelector } from '../../stores/global/selector';
-import avt from '../../assets/Logo-admin.jpg'
 import { useNavigate } from 'react-router-dom';
 import { URL } from '../../constants/menu/url_menu';
 import { FiLogIn } from 'react-icons/fi';
+import { useContext } from 'react';
+import { AuthContext } from '../../context/auth';
+import { AiOutlineUser } from 'react-icons/ai';
+//node_modules
+//components
+//actions
+//selector
+//function
+//constants
+//styled
 
 const { useBreakpoint } = Grid
 const HeaderPage = () => {
-    const isUser = true
+
+    // -------------------------- VAR ---------------------------
+    const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const screens = useBreakpoint()
-    const dispatch = useAppDispatch()
-    const { isCollapsed } = useGlobalSelector()
+    // -------------------------- STATE -------------------------
+    const { userInfo, isCollapsed } = useGlobalSelector()
+    const { isUser, logout } = useContext(AuthContext)
+    // -------------------------- REDUX -------------------------
+    // -------------------------- FUNCTION ----------------------
+    // -------------------------- EFFECT ------------------------
+
+    // -------------------------- RENDER ------------------------
+    const items: MenuProps['items'] = [
+        {
+            key: '1',
+            label: <CsText size='14px'>Points: {userInfo?.points}</CsText>,
+            disabled: true,
+
+        },
+        {
+            type: 'divider',
+        },
+        {
+            key: '2',
+            label: 'Manager account',
+            icon: <AiOutlineUser size={20} />,
+            onClick: () => navigate(`manager/${userInfo?._id}`)
+        },
+
+
+        {
+            type: 'divider',
+        },
+        {
+            key: '3',
+            label: <Button className='w-full' onClick={logout} type='primary'>Logout <FiLogIn /></Button>,
+        },
+    ];
+    // -------------------------- MAIN --------------------------
+
     const handleLogin = () => {
         navigate(URL.login)
     }
@@ -46,13 +91,16 @@ const HeaderPage = () => {
                             <BsHandbag size={25} />
                         </Badge>
                         {
-                            isUser ? <Button onClick={handleLogin} type='primary'>Login <FiLogIn /></Button>
+                            !isUser ? <Button onClick={handleLogin} type='primary'>Login <FiLogIn /></Button>
 
                                 :
-                                <div className='flex items-center gap-3 2xs:gap-1'>
-                                    <Typography.Text>Kent</Typography.Text>
-                                    <Avatar className='w-10 h-10 2xs:w-7 2xs:h-7' src={avt} />
-                                </div>
+                                <Dropdown menu={{ items }}>
+                                    <div className='flex items-center gap-3 2xs:gap-1'>
+                                        <Typography.Text>{userInfo?.username}</Typography.Text>
+                                        <Avatar className='w-10 h-10 2xs:w-7 2xs:h-7' src={userInfo?.avatar} />
+
+                                    </div>
+                                </Dropdown>
                         }
                         {
                             screens.lg || screens.xl || screens.xxl ?

@@ -9,6 +9,7 @@ import { URL } from "../../constants/menu/url_menu";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/auth";
+import { SERVICE } from "../../constants";
 //components
 //actions
 //selector
@@ -27,8 +28,7 @@ const LoginScreen = () => {
     // -------------------------- FUNCTION ----------------------
 
     const onFinish = (values: any) => {
-        login(values?.email, values?.password)
-        console.log('Received values of form: ', values);
+        login(values?.email, values?.password, SERVICE)
     };
 
     // -------------------------- EFFECT ------------------------

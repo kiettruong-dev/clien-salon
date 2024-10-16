@@ -1,6 +1,6 @@
 //node_modules
-import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, Row, Space, Statistic, Steps, Tag, Typography } from "antd"
-import { useEffect, useState } from "react";
+import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, notification, Row, Space, Statistic, Steps, Tag, Typography } from "antd"
+import { useContext, useEffect, useState } from "react";
 import { CiStar } from "react-icons/ci";
 import dayjs from 'dayjs'
 //components
@@ -14,8 +14,10 @@ import { formatMoney } from "../../utils";
 import { CsText } from "./styled";
 import { useAppDispatch } from "../../stores";
 import { get_detail_service } from "../../stores/home/actions";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useHomeSelector } from "../../stores/home/selector";
+import { AuthContext } from "../../context/auth";
+import { URL } from "../../constants/menu/url_menu";
 
 
 
@@ -25,12 +27,16 @@ const ServiceDetailScreens = () => {
 
 
   // -------------------------- VAR ---------------------------
-  const {serviceId} = useParams()
+
+  const { serviceId } = useParams()
+  const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  const {detailService} = useHomeSelector()
+  const { detailService } = useHomeSelector()
 
   // -------------------------- STATE -------------------------
   const [imgThumbnail, setImgThumbnail] = useState<string>("")
+  const { isUser } = useContext(AuthContext)
+  const [api, contextHolder] = notification.useNotification();
   // -------------------------- REDUX -------------------------
   // -------------------------- FUNCTION ----------------------
   const handleImgThumbnail = (img: string) => {
@@ -40,17 +46,68 @@ const ServiceDetailScreens = () => {
     console.log('onFinish: ');
 
   };
+  const handleClick = () => {
+    console.log('isUser: ', isUser);
+    if (isUser === false) {
+
+      const key = `open${Date.now()}`;
+      const btn = (
+        <Space>
+          <Button type="link" size="small" onClick={() => navigate(URL.home)}>
+            Back home
+          </Button>
+          <Button type="primary" size="small" onClick={() => navigate(URL.login)}>
+            Login
+          </Button>
+        </Space>
+      );
+      const close = () => {
+        api.destroy()
+      };
+      api.open({
+        message: 'Welcome to Master Barber!',
+        description:
+          'Please log in to continue booking your service.',
+        btn,
+        key,
+        duration: null,
+        placement: 'top',
+
+        onClose: close,
+      });
+    } else {
+
+      const service = [
+        {
+          serviceId: detailService?._id,
+          name: detailService?.name,
+          price: detailService?.discountedPrice || detailService?.price,
+          duration: detailService?.duration
+        }
+      ]
+      navigate(`/booking`, {
+        state: {
+          serviceId,
+          typeService: detailService?.type.name,
+          service: service,
+          price: detailService?.discountedPrice || detailService?.price,
+          serviceDuration: detailService?.duration
+        }
+      })
+    }
+  }
   // -------------------------- EFFECT ------------------------
-  useEffect(()=>{
-    dispatch(get_detail_service({serviceId: serviceId as string}))
-  },[dispatch, serviceId])
-  useEffect(()=>{
+  useEffect(() => {
+    dispatch(get_detail_service({ serviceId: serviceId as string }))
+  }, [dispatch, serviceId])
+  useEffect(() => {
     setImgThumbnail(detailService?.images[0] as string)
-},[detailService])
+  }, [detailService])
   // -------------------------- RENDER ------------------------ 
   // -------------------------- MAIN --------------------------
   return (
     <div className="w-full">
+      {contextHolder}
       <Divider style={{ borderColor: '#005C78' }} orientation="left">
         <Text style={{ textTransform: 'uppercase', color: '#005C78', fontSize: '28px' }}>{detailService?.name}</Text>
       </Divider>
@@ -143,7 +200,7 @@ const ServiceDetailScreens = () => {
                 <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: detailService?.description as string }} />
               </Paragraph>
             </Flex>
-            <Button className="w-full" type="primary">Booking Now</Button>
+            <Button onClick={handleClick} className="w-full" type="primary">Booking Now</Button>
           </Col>
         </Row>
         <CsText className="mt-6 mb-4" size="22px">Procedure</CsText>
