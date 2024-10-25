@@ -9,7 +9,8 @@ const initialState: InitialState = {
     isLight: true,
     dialogOTP: null,
     userInfo: null,
-    dialogUpdatePass: null
+    dialogUpdatePass: null,
+    managerAccKey: 1
 }
 export const globalSlice = createSlice({
     name: "global",
@@ -26,6 +27,9 @@ export const globalSlice = createSlice({
         },
         setDialogOTP: (state, action) => {
             state.dialogOTP = action.payload
+        },
+        setManagerAccKey: (state, action) => {
+            state.managerAccKey = action.payload
         }
     },
     extraReducers: (builder) => {
@@ -42,6 +46,6 @@ export const globalSlice = createSlice({
     },
 });
 const { actions } = globalSlice;
-export const { setAccessToken, setCollapsed, setDialogOTP, setDialogUpdatePass } = actions;
+export const { setAccessToken, setCollapsed, setDialogOTP, setDialogUpdatePass, setManagerAccKey } = actions;
 
 export default globalSlice.reducer

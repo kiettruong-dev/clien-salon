@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_barber_skill, get_category_filter_service, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
+import { get_all_category_product, get_all_category_service, get_all_history_cut, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_service, get_category_filter_service, get_detail_history_cut, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
 
 
 
@@ -20,7 +20,15 @@ const initialState: InitialState = {
     priceMax: 0,
     priceMin: 0,
     listProduct: [],
-    appointment: ""
+    appointment: "",
+    cardService: null,
+    appointmentBarber: [],
+    appointmentUser: [],
+    skip: 0,
+    limit: 10,
+    historyCut: [],
+    dialogDetailHistoryCut: '',
+    detailHistoryCut: null,
 
 
 }
@@ -34,6 +42,13 @@ export const homeSlice = createSlice({
         },
         setAppointment: (state, actions) => {
             state.appointment = actions.payload
+        },
+        setPagination: (state, action) => {
+            state.skip = action.payload
+            state.limit = action.payload
+        },
+        setDialogDetailHistoryCut: (state, action) => {
+            state.dialogDetailHistoryCut = action.payload
         }
     },
     extraReducers: (builder) => {
@@ -132,10 +147,62 @@ export const homeSlice = createSlice({
         builder.addCase(get_barber_skill.rejected, (state) => {
             state.isLoading = false
         })
+        builder.addCase(get_card_service.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_card_service.fulfilled, (state, actions) => {
+            state.cardService = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_card_service.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_appointment_barber.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_appointment_barber.fulfilled, (state, actions) => {
+            state.appointmentBarber = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_appointment_barber.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_appointment_user.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_appointment_user.fulfilled, (state, actions) => {
+            state.appointmentUser = actions.payload.data
+            state.total = actions.payload.total
+            state.isLoading = false
+        })
+        builder.addCase(get_appointment_user.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_all_history_cut.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_all_history_cut.fulfilled, (state, actions) => {
+            state.historyCut = actions.payload.data
+            state.total = actions.payload.total
+            state.isLoading = false
+        })
+        builder.addCase(get_all_history_cut.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_detail_history_cut.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_detail_history_cut.fulfilled, (state, actions) => {
+            state.detailHistoryCut = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_detail_history_cut.rejected, (state) => {
+            state.isLoading = false
+        })
     },
 })
 const { actions } = homeSlice;
 
-export const { setIdCategory, setAppointment } = actions;
+export const { setIdCategory, setAppointment, setPagination, setDialogDetailHistoryCut } = actions;
 
 export default homeSlice.reducer

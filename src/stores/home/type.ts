@@ -1,3 +1,5 @@
+import { UserRecordType } from "../global/type";
+
 export enum Status {
     ACTIVE = 'active',
     INACTIVATE = 'inactivate'
@@ -50,6 +52,7 @@ export interface ServiceType {
     description: string;
     images: string[];
     ratings: number;
+    ratingArr: Array<object>
     status: Status;
     barbers: [
         {
@@ -87,6 +90,45 @@ export interface ProductTop {
     discountProducts: ProductType[];
 }
 
+export interface CardServiceType {
+    totalItem: number
+    totalPrice: number,
+    totalDuration: number,
+    services: ServiceType[]
+}
+
+export interface AppointmentType {
+    _id: string;
+    user: UserRecordType;
+    barber: BarberType;
+    services: ServiceType[];
+    price: number;
+    status: string;
+    endDate: string;
+    startDate: string;
+    duration: number;
+    date: string;
+    time: string;
+}
+
+export interface HistoryCutType {
+    _id: string;
+    user: UserRecordType;
+    barber: BarberType;
+    services: [{
+        _id: string,
+        name: string,
+        price: number
+    }];
+    price: number;
+    status: string;
+    reason: string;
+    duration: number;
+    paymentMethod: string;
+    images: string[];
+    createdAt: string;
+}
+
 export interface InitialState {
     isLoading: boolean;
     idCategory: string;
@@ -103,5 +145,13 @@ export interface InitialState {
     priceMin: number,
     listProduct: ProductType[]
     appointment: string,
-    barberSkill: BarberType[]
+    barberSkill: BarberType[],
+    appointmentBarber: AppointmentType[]
+    appointmentUser: AppointmentType[]
+    cardService: CardServiceType | null,
+    skip: number;
+    limit: number;
+    dialogDetailHistoryCut: string
+    historyCut: HistoryCutType[]
+    detailHistoryCut: HistoryCutType | null,
 }

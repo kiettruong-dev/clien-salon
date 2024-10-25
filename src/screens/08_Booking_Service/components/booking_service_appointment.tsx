@@ -5,21 +5,27 @@ import { useLocation } from 'react-router-dom';
 import { Col, Flex, message, Row, Space } from 'antd';
 import { useAppDispatch } from '../../../stores';
 import { setAppointment } from '../../../stores/home/slice';
-
-const bookedSlots = [
-    { startTime: "08:30", duration: 30 },
-    { startTime: "11:00", duration: 60 }
-]; // Lịch đặt trước của barber
-
+import { useHomeSelector } from '../../../stores/home/selector';
+import { CLOSED_TIME, OPEN_TIME } from '../../../constants';
 
 const BookingServiceAppointment = () => {
     const { state } = useLocation();
-    const dispatch = useAppDispatch()
+    const dispatch = useAppDispatch();
+    const { appointmentBarber } = useHomeSelector();
     const { serviceDuration = 0 } = state || {};
     const [selectedSlot, setSelectedSlot] = useState(null);
-    const [timeSlots, setTimeSlots] = useState(generateTimeSlots(8 * 60, 20 * 60));
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const [timeSlots, setTimeSlots] = useState(generateTimeSlots(OPEN_TIME, CLOSED_TIME));
 
-    const isSlotBooked = (slot) => {
+    const currentTime = new Date();
+    const currentMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+
+    const bookedSlots = appointmentBarber.map(e => ({
+        startTime: e.time,
+        duration: e.duration
+    }));
+
+    const isSlotBooked = (slot: any) => {
         for (const booking of bookedSlots) {
             const { startTime, duration } = booking;
             const bookingStartIndex = timeSlots.indexOf(startTime);
@@ -33,7 +39,12 @@ const BookingServiceAppointment = () => {
         return false;
     };
 
-    const isSlotAvailable = (slot, duration) => {
+    const isSlotAvailable = (slot: any, duration: any) => {
+        const slotMinutes = parseInt(slot.split(':')[0]) * 60 + parseInt(slot.split(':')[1]);
+        if (slotMinutes < currentMinutes) {
+            return false;
+        }
+
         const slotIndex = timeSlots.indexOf(slot);
         const slotsNeeded = Math.ceil(duration / 30);
         const selectedSlots = timeSlots.slice(slotIndex, slotIndex + slotsNeeded);
@@ -42,19 +53,19 @@ const BookingServiceAppointment = () => {
         return selectedSlots.every((time) => !isSlotBooked(time));
     };
 
-    const handleSlotSelect = (slot) => {
+    const handleSlotSelect = (slot: any) => {
         if (!isSlotAvailable(slot, serviceDuration)) {
-            message.warning("The time slot is either not available or has already been booked. Please select a different time slot.")
+            message.warning("The time slot is either not available or has already been booked. Please select a different time slot.");
         } else {
             setSelectedSlot(slot);
-            dispatch(setAppointment(slot))
+            dispatch(setAppointment(slot));
         }
     };
 
     return (
         <Flex gap={15} vertical>
             <CsText size="22px">Choose appointment</CsText>
-            <Flex align='center' justify='space-between' >
+            <Flex align='center' justify='space-between'>
                 <Flex align='center' gap={20}>
                     <CsText size='18px'>Note:</CsText>
                     <Flex align='end' gap={10}>
@@ -78,8 +89,15 @@ const BookingServiceAppointment = () => {
                         const booked = isSlotBooked(slot);
                         return (
                             <Col span={4}>
-
-                                <Space onClick={() => handleSlotSelect(slot)} className={` ${booked ? 'bg-[#E88D67]' : 'none'} ${!availableForService ? 'bg-[#E4E0E1]' : 'none'} ${selectedSlot === slot ? 'border border-[#E88D67]' : 'none'} cursor-pointer shadow-3xl w-full justify-center p-4 rounded-md`}>{slot}</Space>
+                                <Space
+                                    onClick={() => handleSlotSelect(slot)}
+                                    className={` ${booked ? 'bg-[#E88D67]' : 'none'} 
+                                                ${!availableForService ? 'bg-[#E4E0E1]' : 'none'} 
+                                                ${selectedSlot === slot ? 'border border-[#E88D67]' : 'none'} 
+                                                cursor-pointer shadow-3xl w-full justify-center p-4 rounded-md`}
+                                >
+                                    {slot}
+                                </Space>
                             </Col>
                         );
                     })}

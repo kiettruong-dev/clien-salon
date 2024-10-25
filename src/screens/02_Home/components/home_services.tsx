@@ -30,7 +30,7 @@ const HomeServices = () => {
   // -------------------------- FUNCTION ----------------------
   const handleClick = (name: string, idCategory: string) => {
     const slug = formatSlug(name)
-    navigate(`services/${slug}`)
+    navigate(`services/${slug}/${idCategory}`)
     dispatch(setIdCategory(idCategory))
   }
   // -------------------------- EFFECT ------------------------

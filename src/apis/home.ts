@@ -66,13 +66,67 @@ const get_user = async () => {
 }
 
 
-const appointment_create = async (dataProfile: any) => {
-    const { data } = await axios.post(API_URL.APPOINTMENT, dataProfile)
+const appointment_create = async (appointment: any) => {
+    const { data } = await axios.post(API_URL.APPOINTMENT, appointment)
     return data
 }
 
+
 const get_barber_skill = async (typeService: string) => {
     const { data } = await axios.get(API_URL.BARBER_SKILL, { params: { typeService } })
+    return data
+}
+
+const add_card_service = async (serviceId: string) => {
+    const { data } = await axios.post(API_URL.ADD_CARD_SERVICE, { serviceId })
+    return data
+}
+
+const add_rate_service = async (serviceId: string, rate: number) => {
+    const { data } = await axios.put(API_URL.SERVICE_RATE, { serviceId, rate })
+    return data
+}
+const add_rate_barber = async (barberId: string, rate: number) => {
+    const { data } = await axios.put(API_URL.BARBER_RATE, { barberId, rate })
+    return data
+}
+
+const get_card_service = async () => {
+    const { data } = await axios.get(API_URL.ALL_CARD_SERVICE)
+    return data
+}
+
+const get_appointment_barber = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.APPOINTMENT_BARBER, { params: queryParams })
+    return data
+}
+
+const delete_card_service = async (serviceId: string) => {
+    const { data } = await axios.delete(`${API_URL.DELETE_CARD_SERVICE}/${serviceId}`)
+    return data
+}
+const delete_all_card_service = async () => {
+    const { data } = await axios.delete(API_URL.DELETE_ALL_CARD_SERVICE)
+    return data
+}
+
+const delete_appointment = async (appointmentId: string) => {
+    const { data } = await axios.delete(`${API_URL.APPOINTMENT_DELETE}/${appointmentId}`)
+    return data
+}
+
+const get_all_appointment = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.ALL_APPOINTMENT_USER, { params: queryParams })
+    return data
+}
+
+const get_detail_history_cut = async (historyId: string) => {
+    const { data } = await axios.get(`${API_URL.DETAIL_HISTORY_CUT}/${historyId}`)
+    return data
+}
+
+const get_all_history_cut = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.ALL_HISTORY_CUT, { params: queryParams })
     return data
 }
 const logout = () => (axios.get(API_URL.LOGOUT, { withCredentials: true }))
@@ -95,5 +149,16 @@ export const clientApi = {
     update_password,
     update_profile,
     appointment_create,
-    get_barber_skill
+    get_barber_skill,
+    add_card_service,
+    get_card_service,
+    delete_card_service,
+    get_appointment_barber,
+    delete_all_card_service,
+    delete_appointment,
+    get_all_appointment,
+    get_all_history_cut,
+    get_detail_history_cut,
+    add_rate_service,
+    add_rate_barber
 }

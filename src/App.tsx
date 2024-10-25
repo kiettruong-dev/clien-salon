@@ -23,6 +23,9 @@ import LayoutUnSlider from "./layout/layout_unslider"
 import LayoutSlider from "./layout/layout_slider"
 import ManagerScreen from "./screens/07_Manager/manager_screen"
 import BookingServiceScreen from "./screens/08_Booking_Service/booking_service_screen"
+import { get_card_service } from "./stores/home/actions"
+import CartServiceScreen from "./screens/09_Cart_Service/cart_service_screen"
+import ServiceSummaryScreen from "./screens/10_Service_Summary/service_summary_screen"
 //styled
 
 
@@ -39,6 +42,8 @@ const App = () => {
   useEffect(() => {
 
     dispatch(get_user())
+    dispatch(get_card_service())
+
   }, [isUser])
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -62,6 +67,8 @@ const App = () => {
           <Route path={URL.servicesDetail} element={<ServiceDetailScreens />} />
           <Route path={URL.productDetail} element={<ProductDetailScreens />} />
           <Route path={URL.booking} element={<BookingServiceScreen />} />
+          <Route path={URL.cartService} element={<CartServiceScreen />} />
+          <Route path={URL.summaryService} element={<ServiceSummaryScreen />} />
           <Route path="*" element={<PageNotFoundScreen />}></Route>
         </Route>
 

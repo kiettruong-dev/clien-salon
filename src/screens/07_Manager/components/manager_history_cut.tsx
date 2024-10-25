@@ -1,26 +1,45 @@
 //node_modules
+import { useEffect } from "react";
 import { Space, Table, TableColumnsType, Tag, Tooltip } from "antd"
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 //components
 //actions
 //selector
+import { get_all_history_cut } from "../../../stores/home/actions";
+import { useAppDispatch } from "../../../stores";
+import { HistoryCutType } from "../../../stores/home/type";
+import { useHomeSelector } from "../../../stores/home/selector";
 //function
 import { getColumnSearchProps } from "../../../utils/getColumnSearchProps";
 import { formatMoney } from "../../../utils";
 //constants
 import { CsText } from "../../../constants/styled";
-import { listHistoryCut } from "../data";
+import { StatusHistoryCut } from "../../../constants";
+import { setDialogDetailHistoryCut } from "../../../stores/home/slice";
+import { useGlobalSelector } from "../../../stores/global/selector";
 //styled
 
 const ManagerHistoryCut = () => {
 
+
     // -------------------------- VAR ---------------------------
+    const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
+    const { historyCut, skip, limit, total } = useHomeSelector()
+    const { managerAccKey } = useGlobalSelector()
+
     // -------------------------- FUNCTION ----------------------
+    const handleDetail = (historyId: string) => {
+        dispatch(setDialogDetailHistoryCut(historyId))
+    }
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        if (managerAccKey === 4)
+            dispatch(get_all_history_cut({ queryParams: { skip: skip, limit: limit } }))
+    }, [limit, skip, dispatch, managerAccKey])
     // -------------------------- RENDER ------------------------ 
-    const columns: TableColumnsType = [
+    const columns: TableColumnsType<HistoryCutType> = [
         {
             title: 'Order id',
             dataIndex: '_id',
@@ -46,9 +65,58 @@ const ManagerHistoryCut = () => {
             dataIndex: 'service',
             key: 'service',
             render: (_, record) => <div >
-                {record?.service?.map((e) => <Tag>{e.name}</Tag>)}
+                {record?.services?.map((e) => <Tag>{e.name}</Tag>)}
 
             </div>
+        },
+        {
+            title: 'Status',
+            dataIndex: 'status',
+            key: 'status',
+            filters: [
+                {
+                    text: StatusHistoryCut.COMPLETED.toUpperCase(),
+                    value: StatusHistoryCut.COMPLETED,
+                },
+                {
+                    text: StatusHistoryCut.CANCELED.toUpperCase(),
+                    value: StatusHistoryCut.CANCELED,
+                },
+
+            ],
+            filterSearch: true,
+            onFilter: (value, record) => record?.status === value as string,
+            render: (_, record) => {
+                let tagColor;
+
+                switch (record.status) {
+
+                    case StatusHistoryCut.COMPLETED:
+                        tagColor = "green";
+                        break;
+
+                    default:
+                        tagColor = "red";
+                        break;
+                }
+
+                return (
+                    <Tag
+                        style={{
+                            fontSize: '15px',
+                            height: '30px',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            width: '100%',
+                        }}
+                        color={tagColor}
+                    >
+                        {record.status.toUpperCase()}
+                    </Tag>
+                );
+            }
+
         },
         // {
         //     title: 'Payment status',
@@ -116,7 +184,7 @@ const ManagerHistoryCut = () => {
             render: (_, record) => (
                 <Space size="middle">
                     <Tooltip color='#ffbd5a' title="See detail">
-                        <MdOutlineRemoveRedEye className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
+                        <MdOutlineRemoveRedEye onClick={() => handleDetail(record._id)} className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
                     </Tooltip>
 
                 </Space>
@@ -126,13 +194,13 @@ const ManagerHistoryCut = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Table
-            title={() => <CsText size="20px">List History Cut ({listHistoryCut.length})</CsText>}
+            title={() => <CsText size="20px">List History Cut ({total})</CsText>}
             className="shadow-3xl px-1 rounded-md bg-white"
             // loading={loading}
             columns={columns}
-            dataSource={listHistoryCut}
+            dataSource={historyCut}
             scroll={{ x: true }}
-            pagination={{ pageSize: 5, total: listHistoryCut.length, showTotal: () => `Total ${listHistoryCut.length} items` }}
+            pagination={{ pageSize: 5, total: total, showTotal: () => `Total ${total} items` }}
             onChange={(pagination) => {
                 if (pagination.current && pagination.pageSize) {
                     const skip = (pagination.current - 1) * pagination.pageSize;

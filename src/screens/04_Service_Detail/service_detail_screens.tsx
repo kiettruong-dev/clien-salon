@@ -1,5 +1,5 @@
 //node_modules
-import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, notification, Row, Space, Statistic, Steps, Tag, Typography } from "antd"
+import { Button, Carousel, Col, CountdownProps, Divider, Flex, Image, message, notification, Row, Space, Statistic, Tag, Typography } from "antd"
 import { useContext, useEffect, useState } from "react";
 import { CiStar } from "react-icons/ci";
 import dayjs from 'dayjs'
@@ -13,11 +13,13 @@ import { formatMoney } from "../../utils";
 //styled
 import { CsText } from "./styled";
 import { useAppDispatch } from "../../stores";
-import { get_detail_service } from "../../stores/home/actions";
+import { get_card_service, get_detail_service } from "../../stores/home/actions";
 import { useNavigate, useParams } from "react-router-dom";
 import { useHomeSelector } from "../../stores/home/selector";
 import { AuthContext } from "../../context/auth";
 import { URL } from "../../constants/menu/url_menu";
+import { TYPE_BOOKING } from "../../constants";
+import { clientApi } from "../../apis/home";
 
 
 
@@ -37,6 +39,8 @@ const ServiceDetailScreens = () => {
   const [imgThumbnail, setImgThumbnail] = useState<string>("")
   const { isUser } = useContext(AuthContext)
   const [api, contextHolder] = notification.useNotification();
+  const [refresh, setRefresh] = useState(Date.now())
+
   // -------------------------- REDUX -------------------------
   // -------------------------- FUNCTION ----------------------
   const handleImgThumbnail = (img: string) => {
@@ -46,8 +50,32 @@ const ServiceDetailScreens = () => {
     console.log('onFinish: ');
 
   };
+  const handleAddToCard = async (serviceId: string) => {
+    try {
+
+      const result = await clientApi.add_card_service(serviceId)
+      if (result) {
+        message.success('Add to service card success')
+        setRefresh(Date.now())
+      }
+    } catch (error) {
+      console.log('error: ', error);
+      const messageErr = (error as any).response.data.message;
+      message.open({
+        type: 'error',
+        content: `${messageErr}`,
+        duration: 1.2
+      })
+      if (!messageErr) {
+        message.error({
+          content: `Server error, please try again in a few minutes`,
+          duration: 1.2
+        })
+      }
+
+    }
+  }
   const handleClick = () => {
-    console.log('isUser: ', isUser);
     if (isUser === false) {
 
       const key = `open${Date.now()}`;
@@ -77,26 +105,25 @@ const ServiceDetailScreens = () => {
       });
     } else {
 
-      const service = [
-        {
-          serviceId: detailService?._id,
-          name: detailService?.name,
-          price: detailService?.discountedPrice || detailService?.price,
-          duration: detailService?.duration
-        }
-      ]
+      // const service =
+      // []
+
       navigate(`/booking`, {
         state: {
           serviceId,
           typeService: detailService?.type.name,
-          service: service,
+          service: [detailService],
           price: detailService?.discountedPrice || detailService?.price,
-          serviceDuration: detailService?.duration
+          serviceDuration: detailService?.duration,
+          type: TYPE_BOOKING.FORM_NOW
         }
       })
     }
   }
   // -------------------------- EFFECT ------------------------
+  useEffect(() => {
+    dispatch(get_card_service())
+  }, [refresh, dispatch])
   useEffect(() => {
     dispatch(get_detail_service({ serviceId: serviceId as string }))
   }, [dispatch, serviceId])
@@ -160,50 +187,54 @@ const ServiceDetailScreens = () => {
               )}
             </Carousel>
           </Col>
-          <Col span={14} className="">
-            <Flex gap={20} vertical className="mb-12">
-              <Flex justify="space-between" align="center" >
-                <Flex gap={10} align="end">
-                  <CsText size="18px">Price:</CsText>
-                  <CsText className={`${detailService?.discountedPrice ? 'text-gray-300' : 'text-[#E88D67]'}`} delete={detailService?.discountedPrice ? true : false} size="22px">{formatMoney(detailService?.price)}đ</CsText>
-                  {detailService?.discountedPrice
-                    ?
-                    <Flex align="center" gap={10}>
-                      <CsText className="text-[#E88D67]" size="22px">{formatMoney(detailService.discountedPrice)}đ</CsText>
-                      <Tag color="gold">-{detailService.discount}%</Tag>
-                    </Flex>
-
-                    : ""
-                  }
+          <Col span={14} className="h-[430px] ">
+            <Flex vertical justify="space-between" className="h-full">
+              <Flex gap={20} vertical className="mb-12">
+                <Flex justify="space-between" align="center" >
+                  <Flex gap={10} align="end">
+                    <CsText size="18px">Price:</CsText>
+                    <CsText className={`${detailService?.discountedPrice ? 'text-gray-300' : 'text-[#E88D67]'}`} delete={detailService?.discountedPrice ? true : false} size="22px">{formatMoney(detailService?.price)}đ</CsText>
+                    {detailService?.discountedPrice
+                      ?
+                      <Flex align="center" gap={10}>
+                        <CsText className="text-[#E88D67]" size="22px">{formatMoney(detailService.discountedPrice)}đ</CsText>
+                        <Tag color="gold">-{detailService.discount}%</Tag>
+                      </Flex>
+                      : ""
+                    }
+                  </Flex>
+                  <Flex gap={8}>
+                    <CsText className="flex items-center gap-2" size="22px">{detailService?.ratings} / 5<CiStar size={25} /></CsText>
+                    <CsText className="flex items-center gap-2" size="14px">({detailService?.ratingArr.length} reviews)</CsText>
+                  </Flex>
                 </Flex>
-
-
-                <CsText className="flex items-center gap-2" size="22px">{detailService?.ratings} / {detailService?.ratings}<CiStar size={25} /></CsText>
+                <Flex gap={10} align="end">
+                  <CsText size="18px">Duration:</CsText>
+                  <CsText size="22px">{detailService?.duration} minutes</CsText>
+                </Flex>
+                {/* <Flex gap={10} align="end">
+                  <CsText size="18px">Discount:</CsText>
+                  <CsText size="22px">{detailService?.discount}%</CsText>
+                </Flex> */}
+                <Flex gap={10} align="end">
+                  <CsText size="18px">Expiration date:</CsText>
+                  <Countdown
+                    valueStyle={{ fontSize: '22px' }}
+                    value={detailService?.endDate ? dayjs(detailService.endDate).valueOf() : 0}
+                    onFinish={onFinish} format='D day, HH:mm:ss' />
+                </Flex>
+                <Paragraph ellipsis={{ rows: 5 }}>
+                  <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: detailService?.description as string }} />
+                </Paragraph>
               </Flex>
-              <Flex gap={10} align="end">
-                <CsText size="18px">Duration:</CsText>
-                <CsText size="22px">{detailService?.duration} minutes</CsText>
-
+              <Flex gap={10}>
+                <Button onClick={handleClick} className="w-full" type="primary">Booking Now</Button>
+                <Button className="w-full" onClick={() => handleAddToCard(detailService?._id as string)} style={{ background: '#005C78' }} type="primary">Add to cart</Button>
               </Flex>
-              <Flex gap={10} align="end">
-                <CsText size="18px">Discount:</CsText>
-                <CsText size="22px">{detailService?.discount}%</CsText>
-              </Flex>
-              <Flex gap={10} align="end">
-                <CsText size="18px">Expiration date:</CsText>
-                <Countdown
-                  valueStyle={{ fontSize: '22px' }}
-                  value={detailService?.endDate ? dayjs(detailService.endDate).valueOf() : 0}
-                  onFinish={onFinish} format='D day, HH:mm:ss' />
-              </Flex>
-              <Paragraph ellipsis={{ rows: 5 }}>
-                <div className="font-sans text-justify" dangerouslySetInnerHTML={{ __html: detailService?.description as string }} />
-              </Paragraph>
             </Flex>
-            <Button onClick={handleClick} className="w-full" type="primary">Booking Now</Button>
           </Col>
         </Row>
-        <CsText className="mt-6 mb-4" size="22px">Procedure</CsText>
+        {/* <CsText className="mt-6 mb-4" size="22px">Procedure</CsText>
         <Steps
           progressDot
           items={[
@@ -222,7 +253,7 @@ const ServiceDetailScreens = () => {
               status: 'finish',
             },
           ]}
-        />
+        /> */}
       </Flex>
     </div >
   )

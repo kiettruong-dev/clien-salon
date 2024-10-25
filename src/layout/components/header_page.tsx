@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, Col, Dropdown, Grid, Image, MenuProps, Typography } from 'antd'
+import { Avatar, Badge, Button, Col, Dropdown, Grid, Image, MenuProps, Tooltip, Typography } from 'antd'
 import logoBlack from '../../assets/logo-black.png'
 import { BsHandbag } from "react-icons/bs";
 import LayoutMenuHeader from './components/layout_menu_header'
@@ -14,6 +14,8 @@ import { FiLogIn } from 'react-icons/fi';
 import { useContext } from 'react';
 import { AuthContext } from '../../context/auth';
 import { AiOutlineUser } from 'react-icons/ai';
+import { IoCartOutline } from 'react-icons/io5';
+import { useHomeSelector } from '../../stores/home/selector';
 //node_modules
 //components
 //actions
@@ -31,6 +33,7 @@ const HeaderPage = () => {
     const screens = useBreakpoint()
     // -------------------------- STATE -------------------------
     const { userInfo, isCollapsed } = useGlobalSelector()
+    const { cardService } = useHomeSelector()
     const { isUser, logout } = useContext(AuthContext)
     // -------------------------- REDUX -------------------------
     // -------------------------- FUNCTION ----------------------
@@ -87,9 +90,16 @@ const HeaderPage = () => {
                 }
                 <Col sm={12} lg={6}>
                     <div className='flex justify-end gap-8 2xs:gap-4 items-center w-full'>
-                        <Badge size='small' count={101} offset={[0, 25]} overflowCount={30}>
-                            <BsHandbag size={25} />
-                        </Badge>
+                        <Tooltip color='#ffbd5a' title="Cart service" className='cursor-pointer'>
+                            <Badge onClick={() => navigate(URL.cartService)} size='small' count={cardService?.totalItem} offset={[0, 25]} overflowCount={30}>
+                                <BsHandbag size={25} />
+                            </Badge>
+                        </Tooltip>
+                        <Tooltip color='#ffbd5a' title="Cart product" className='cursor-pointer'>
+                            <Badge size='small' count={101} offset={[0, 25]} overflowCount={30}>
+                                <IoCartOutline size={25} />
+                            </Badge>
+                        </Tooltip>
                         {
                             !isUser ? <Button onClick={handleLogin} type='primary'>Login <FiLogIn /></Button>
 

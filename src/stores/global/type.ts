@@ -31,6 +31,7 @@ export interface InitialState {
         exp: string
     } | null
     userInfo: UserRecordType | null
-    dialogUpdatePass: UserRecordType | null
+    dialogUpdatePass: UserRecordType | null,
+    managerAccKey: number
 
 }

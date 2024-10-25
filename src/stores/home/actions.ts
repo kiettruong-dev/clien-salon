@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { BarberType, CategoryType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getBarberSkill, getCategoryFilterService, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
+import { AppointmentType, BarberType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
+import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
 
 
 interface FetchProductParams {
@@ -69,6 +69,43 @@ export const get_barber_skill = createAsyncThunk<BarberType[], { typeService: st
     async ({ typeService }) => {
         console.log('typeService: ', typeService);
         const data = await getBarberSkill(typeService)
+        return data
+    }
+);
+
+export const get_card_service = createAsyncThunk<CardServiceType>(
+    "home/get_card_service",
+    async () => {
+        const data = await getCardService()
+        return data
+    }
+);
+
+export const get_appointment_barber = createAsyncThunk<AppointmentType[], { queryParams?: Record<string, any> }>(
+    "home/get_appointment_barber",
+    async ({ queryParams }) => {
+        const data = await getAppointmentBarber(queryParams)
+        return data
+    }
+);
+export const get_appointment_user = createAsyncThunk<{ data: AppointmentType[], total: number }, { queryParams?: Record<string, any> }>(
+    "home/get_appointment_user",
+    async ({ queryParams }) => {
+        const data = await getAppointmentUser(queryParams)
+        return data
+    }
+);
+export const get_all_history_cut = createAsyncThunk<{ data: HistoryCutType[], total: number }, { queryParams?: Record<string, any> }>(
+    "home/get_all_history_cut",
+    async ({ queryParams }) => {
+        const data = await getAllHistoryCut(queryParams)
+        return data
+    }
+);
+export const get_detail_history_cut = createAsyncThunk<HistoryCutType | null, { historyId: string }>(
+    "home/get_detail_history_cut",
+    async ({ historyId }) => {
+        const data = await getDetailHistoryCut(historyId)
         return data
     }
 );

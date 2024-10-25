@@ -48,8 +48,17 @@ export const generateTimeSlots = (start: number, end: number) => {
         slots.push(
             `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
         );
-        currentTime += 30; // Mỗi khung giờ cách nhau 30 phút
+        currentTime += 30;
     }
 
     return slots;
+};
+
+export const convertMinutesToHours = (totalMinutes: number): string => {
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const formattedHours = hours.toString().padStart(2, '0');
+    const formattedMinutes = minutes.toString().padStart(2, '0');
+
+    return `${formattedHours}h:${formattedMinutes}m`;
 };

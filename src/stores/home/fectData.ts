@@ -1,5 +1,5 @@
 import { clientApi } from "../../apis/home"
-import { BarberType, CategoryType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
+import { AppointmentType, BarberType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
 
 export const getAllCategoryService = async (): Promise<CategoryType[]> => {
     try {
@@ -106,5 +106,76 @@ export const getBarberSkill = async (typeService: string): Promise<BarberType[]>
     } catch (error) {
         console.log(error)
         return []
+    }
+}
+
+export const getAppointmentBarber = async (queryParams?: Record<string, any>): Promise<AppointmentType[]> => {
+    try {
+        const res = await clientApi.get_appointment_barber(queryParams)
+        return res
+    } catch (error) {
+        console.log(error)
+        return []
+    }
+}
+
+export const getAppointmentUser = async (queryParams?: Record<string, any>): Promise<{ data: AppointmentType[], total: number }> => {
+    try {
+        const res = await clientApi.get_all_appointment(queryParams)
+        return {
+            data: res.data,
+            total: res.total
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            data: [],
+            total: 0
+        }
+    }
+}
+
+export const getAllHistoryCut = async (queryParams?: Record<string, any>): Promise<{ data: HistoryCutType[], total: number }> => {
+    try {
+        const res = await clientApi.get_all_history_cut(queryParams)
+        return {
+            data: res.data,
+            total: res.total
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            data: [],
+            total: 0
+        }
+    }
+}
+export const getDetailHistoryCut = async (historyId: string): Promise<HistoryCutType | null> => {
+    try {
+        const res = await clientApi.get_detail_history_cut(historyId)
+        return res
+    } catch (error) {
+        console.log(error)
+        return null
+    }
+}
+
+export const getCardService = async (): Promise<CardServiceType> => {
+    try {
+        const res = await clientApi.get_card_service()
+        return {
+            totalItem: res.totalItem,
+            services: res.services,
+            totalDuration: res.totalDuration,
+            totalPrice: res.totalPrice
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            totalItem: 0,
+            services: [],
+            totalDuration: 0,
+            totalPrice: 0
+        }
     }
 }
