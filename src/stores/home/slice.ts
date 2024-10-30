@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_all_history_cut, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_service, get_category_filter_service, get_detail_history_cut, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
+import { get_all_category_product, get_all_category_service, get_all_history_cut, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_product, get_card_service, get_category_filter_service, get_detail_history_cut, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
 
 
 
@@ -29,6 +29,7 @@ const initialState: InitialState = {
     historyCut: [],
     dialogDetailHistoryCut: '',
     detailHistoryCut: null,
+    cardProduct: null
 
 
 }
@@ -155,6 +156,16 @@ export const homeSlice = createSlice({
             state.isLoading = false
         })
         builder.addCase(get_card_service.rejected, (state) => {
+            state.isLoading = false
+        })
+        builder.addCase(get_card_product.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_card_product.fulfilled, (state, actions) => {
+            state.cardProduct = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_card_product.rejected, (state) => {
             state.isLoading = false
         })
         builder.addCase(get_appointment_barber.pending, (state) => {

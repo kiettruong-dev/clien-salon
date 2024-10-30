@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { AppointmentType, BarberType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
+import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardProduct, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
 
 
 interface FetchProductParams {
@@ -77,6 +77,13 @@ export const get_card_service = createAsyncThunk<CardServiceType>(
     "home/get_card_service",
     async () => {
         const data = await getCardService()
+        return data
+    }
+);
+export const get_card_product = createAsyncThunk<CardProductType>(
+    "home/get_card_product",
+    async () => {
+        const data = await getCardProduct()
         return data
     }
 );

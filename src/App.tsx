@@ -23,9 +23,11 @@ import LayoutUnSlider from "./layout/layout_unslider"
 import LayoutSlider from "./layout/layout_slider"
 import ManagerScreen from "./screens/07_Manager/manager_screen"
 import BookingServiceScreen from "./screens/08_Booking_Service/booking_service_screen"
-import { get_card_service } from "./stores/home/actions"
+import { get_card_product, get_card_service } from "./stores/home/actions"
 import CartServiceScreen from "./screens/09_Cart_Service/cart_service_screen"
 import ServiceSummaryScreen from "./screens/10_Service_Summary/service_summary_screen"
+import CartProductScreen from "./screens/11_Cart_Product/cart_product_screen"
+import PlaceOrderScreen from "./screens/12_Place_Order/place_order_screen"
 //styled
 
 
@@ -43,6 +45,7 @@ const App = () => {
 
     dispatch(get_user())
     dispatch(get_card_service())
+    dispatch(get_card_product())
 
   }, [isUser])
   useEffect(() => {
@@ -68,7 +71,9 @@ const App = () => {
           <Route path={URL.productDetail} element={<ProductDetailScreens />} />
           <Route path={URL.booking} element={<BookingServiceScreen />} />
           <Route path={URL.cartService} element={<CartServiceScreen />} />
+          <Route path={URL.cartProduct} element={<CartProductScreen />} />
           <Route path={URL.summaryService} element={<ServiceSummaryScreen />} />
+          <Route path={URL.placeOrder} element={<PlaceOrderScreen />} />
           <Route path="*" element={<PageNotFoundScreen />}></Route>
         </Route>
 

@@ -1,5 +1,5 @@
 //node_modules
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { FaMinus, FaPlus } from "react-icons/fa6"
 import { CiStar } from "react-icons/ci"
 import { Button, Col, Flex, InputNumber, message, Tag, Typography } from "antd"
@@ -12,16 +12,21 @@ import { formatMoney } from "../../../utils"
 //styled
 import { CsText } from "../styled"
 import { useHomeSelector } from "../../../stores/home/selector"
+import { clientApi } from "../../../apis/home"
+import { useAppDispatch } from "../../../stores"
+import { get_card_product } from "../../../stores/home/actions"
 
 const { Paragraph } = Typography
 const ProductInfo = () => {
 
     // -------------------------- VAR ---------------------------
     const { detailProduct } = useHomeSelector()
-
+    const dispatch = useAppDispatch()
     const data = detailProduct
     // -------------------------- STATE -------------------------
     const [valueQuality, setValueQuality] = useState<number>(1)
+    const [refresh, setRefresh] = useState(Date.now())
+
 
     // -------------------------- REDUX -------------------------
 
@@ -44,7 +49,34 @@ const ProductInfo = () => {
     const handleMinus = (value: number) => {
         setValueQuality(value - 1)
     }
+
+    const handleAddToCart = async (productId: string) => {
+        try {
+            const result = await clientApi.add_card_product(productId, valueQuality)
+            if (result) {
+                message.success('Add to product cart success')
+                setRefresh(Date.now())
+            }
+        } catch (error) {
+            console.log('error: ', error);
+            const messageErr = (error as any).response.data.message;
+            message.open({
+                type: 'error',
+                content: `${messageErr}`,
+                duration: 1.2
+            })
+            if (!messageErr) {
+                message.error({
+                    content: `Server error, please try again in a few minutes`,
+                    duration: 1.2
+                })
+            }
+        }
+    }
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        dispatch(get_card_product())
+    }, [refresh, dispatch])
     // -------------------------- RENDER ------------------------ 
     // -------------------------- MAIN --------------------------
     return (
@@ -81,7 +113,7 @@ const ProductInfo = () => {
                 <Flex gap={10} align="center">
                     <CsText size="18px">Quality:</CsText>
                     <Flex align="center" gap={8}>
-                        <Button disabled={valueQuality >= Number(data?.stock)} onClick={() => handlePlus(valueQuality)} color="default" variant="text"><FaPlus /></Button>
+                        <Button disabled={valueQuality === 1} onClick={() => handleMinus(valueQuality)} color="default" variant="text"><FaMinus /></Button>
                         <InputNumber<number>
                             onChange={onchangeQuality}
                             value={valueQuality}
@@ -94,13 +126,14 @@ const ProductInfo = () => {
                             formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
                             parser={(value) => value?.replace(/\$\s?|(,*)/g, '') as unknown as number}
                         ></InputNumber> */}
-                        <Button disabled={valueQuality === 0} onClick={() => handleMinus(valueQuality)} color="default" variant="text"><FaMinus /></Button>
+                       
+                        <Button disabled={valueQuality >= Number(data?.stock)} onClick={() => handlePlus(valueQuality)} color="default" variant="text"><FaPlus /></Button>
                     </Flex>
                 </Flex>
             </Flex>
             <Flex gap={16}>
                 <Button size="large" className="w-full" type="primary">Buy now</Button>
-                <Button size="large" className="w-full" type="default">Add to card</Button>
+                <Button size="large" className="w-full" type="default" onClick={() => handleAddToCart(data?._id as string)}>Add to cart</Button>
             </Flex>
         </Col>
     )

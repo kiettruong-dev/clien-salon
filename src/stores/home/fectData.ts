@@ -1,5 +1,5 @@
 import { clientApi } from "../../apis/home"
-import { AppointmentType, BarberType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
 
 export const getAllCategoryService = async (): Promise<CategoryType[]> => {
     try {
@@ -176,6 +176,30 @@ export const getCardService = async (): Promise<CardServiceType> => {
             services: [],
             totalDuration: 0,
             totalPrice: 0
+        }
+    }
+}
+export const getCardProduct = async (): Promise<CardProductType> => {
+    try {
+        const res = await clientApi.get_card_product()
+        return {
+            totalItem: res.totalItem,
+            products: res.products,
+            totalPrice: res.totalPrice,
+            calculatorPrice: res.calculatorPrice,
+            feeShip: res.feeShip,
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            totalItem: 0,
+            products: [{
+                product: null,
+                quantity: 0
+            }],
+            totalPrice: 0,
+            calculatorPrice: 0,
+            feeShip: 0
         }
     }
 }

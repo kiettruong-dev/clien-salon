@@ -33,7 +33,7 @@ const HeaderPage = () => {
     const screens = useBreakpoint()
     // -------------------------- STATE -------------------------
     const { userInfo, isCollapsed } = useGlobalSelector()
-    const { cardService } = useHomeSelector()
+    const { cardService, cardProduct } = useHomeSelector()
     const { isUser, logout } = useContext(AuthContext)
     // -------------------------- REDUX -------------------------
     // -------------------------- FUNCTION ----------------------
@@ -96,7 +96,7 @@ const HeaderPage = () => {
                             </Badge>
                         </Tooltip>
                         <Tooltip color='#ffbd5a' title="Cart product" className='cursor-pointer'>
-                            <Badge size='small' count={101} offset={[0, 25]} overflowCount={30}>
+                            <Badge onClick={() => navigate(URL.cartProduct)} size='small' count={cardProduct?.totalItem} offset={[0, 25]} overflowCount={30}>
                                 <IoCartOutline size={25} />
                             </Badge>
                         </Tooltip>

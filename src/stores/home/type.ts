@@ -96,6 +96,16 @@ export interface CardServiceType {
     totalDuration: number,
     services: ServiceType[]
 }
+export interface CardProductType {
+    totalItem: number
+    totalPrice: number,
+    calculatorPrice: number,
+    feeShip: number,
+    products: [{
+        product: ProductType | null,
+        quantity: number
+    }]
+}
 
 export interface AppointmentType {
     _id: string;
@@ -149,6 +159,7 @@ export interface InitialState {
     appointmentBarber: AppointmentType[]
     appointmentUser: AppointmentType[]
     cardService: CardServiceType | null,
+    cardProduct: CardProductType | null,
     skip: number;
     limit: number;
     dialogDetailHistoryCut: string

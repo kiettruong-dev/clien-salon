@@ -15,7 +15,7 @@ import { formatMoney } from "../../../utils";
 //constants
 import { CsText } from "../../../constants/styled";
 import { StatusHistoryCut } from "../../../constants";
-import { setDialogDetailHistoryCut } from "../../../stores/home/slice";
+import { setDialogDetailHistoryCut, setPagination } from "../../../stores/home/slice";
 import { useGlobalSelector } from "../../../stores/global/selector";
 //styled
 
@@ -207,7 +207,7 @@ const ManagerHistoryCut = () => {
                     console.log('skip: ', skip);
                     const limit = pagination.pageSize;
                     console.log('limit: ', limit);
-                    // dispatch(setPagination({ skip, limit }));
+                    dispatch(setPagination({ skip, limit }));
                 }
             }}
         />

@@ -20,15 +20,24 @@ export const API_URL = {
     APPOINTMENT: 'client/appointment/create',
     BARBER_SKILL: 'client/barbers/skill',
     ADD_CARD_SERVICE: 'client/card/service/add',
+    ADD_CARD_PRODUCT: 'client/card/product/add',
     ALL_CARD_SERVICE: 'client/card/services',
+    ALL_CARD_PRODUCT: 'client/card/product',
     DELETE_CARD_SERVICE: 'client/card/service/delete',
+    DELETE_CARD_PRODUCT: 'client/card/product/delete',
     DELETE_ALL_CARD_SERVICE: 'client/card/services/delete',
+    INC_QUANTITY_CARD_PRODUCT: 'client/card/product/inc',
+    DEC_QUANTITY_CARD_PRODUCT: 'client/card/product/dec',
     APPOINTMENT_BARBER: 'client/appointment/barber',
     APPOINTMENT_DELETE: 'client/appointment/delete',
     ALL_APPOINTMENT_USER: 'client/appointment',
     ALL_HISTORY_CUT: 'client/history-cuts',
     DETAIL_HISTORY_CUT: 'client/history-cuts',
     SERVICE_RATE: 'client/services/rate',
-    BARBER_RATE: 'client/barber/rate'
+    BARBER_RATE: 'client/barber/rate',
+    PLACE_ORDER: 'client/place-order',
+    CITY: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/province',
+    DISTRICT: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/district',
+    WARD: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/ward'
 
 }

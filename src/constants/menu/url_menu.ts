@@ -15,7 +15,9 @@ export const URL = {
     manager: '/manager/:userId',
     booking: '/booking',
     cartService: '/cart-service',
+    cartProduct: '/cart-product',
     summaryService: '/service-summary',
+    placeOrder: '/place-order',
 
     about: '/about',
     contact: '/contact',

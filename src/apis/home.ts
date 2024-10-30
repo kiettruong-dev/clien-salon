@@ -80,6 +80,11 @@ const get_barber_skill = async (typeService: string) => {
 const add_card_service = async (serviceId: string) => {
     const { data } = await axios.post(API_URL.ADD_CARD_SERVICE, { serviceId })
     return data
+
+}
+const add_card_product = async (productId: string, quantity: number) => {
+    const { data } = await axios.post(API_URL.ADD_CARD_PRODUCT, { productId, quantity })
+    return data
 }
 
 const add_rate_service = async (serviceId: string, rate: number) => {
@@ -95,6 +100,10 @@ const get_card_service = async () => {
     const { data } = await axios.get(API_URL.ALL_CARD_SERVICE)
     return data
 }
+const get_card_product = async () => {
+    const { data } = await axios.get(API_URL.ALL_CARD_PRODUCT)
+    return data
+}
 
 const get_appointment_barber = async (queryParams?: Record<string, any>) => {
     const { data } = await axios.get(API_URL.APPOINTMENT_BARBER, { params: queryParams })
@@ -103,6 +112,10 @@ const get_appointment_barber = async (queryParams?: Record<string, any>) => {
 
 const delete_card_service = async (serviceId: string) => {
     const { data } = await axios.delete(`${API_URL.DELETE_CARD_SERVICE}/${serviceId}`)
+    return data
+}
+const delete_card_product = async (productId: string) => {
+    const { data } = await axios.delete(`${API_URL.DELETE_CARD_PRODUCT}/${productId}`)
     return data
 }
 const delete_all_card_service = async () => {
@@ -127,6 +140,39 @@ const get_detail_history_cut = async (historyId: string) => {
 
 const get_all_history_cut = async (queryParams?: Record<string, any>) => {
     const { data } = await axios.get(API_URL.ALL_HISTORY_CUT, { params: queryParams })
+    return data
+}
+
+const inc_quantity = async (productId: string) => {
+    const { data } = await axios.patch(`${API_URL.INC_QUANTITY_CARD_PRODUCT}/${productId}`)
+    return data
+}
+const dec_quantity = async (productId: string) => {
+    const { data } = await axios.patch(`${API_URL.DEC_QUANTITY_CARD_PRODUCT}/${productId}`)
+    return data
+}
+
+const get_city = async () => {
+    const { data } = await axios.get(API_URL.CITY, { headers: { "token": "f508a04a-96c0-11ef-b6cf-de333d0c45c9" } })
+    return data
+}
+const get_district = async (province_id: number) => {
+    const { data } = await axios.post(API_URL.DISTRICT,
+        { province_id },
+        { headers: { "token": "f508a04a-96c0-11ef-b6cf-de333d0c45c9" } }
+    )
+    return data
+}
+const get_ward = async (district_id: number) => {
+    const { data } = await axios.post(API_URL.WARD,
+        { district_id },
+        { headers: { "token": "f508a04a-96c0-11ef-b6cf-de333d0c45c9" } }
+    )
+    return data
+}
+
+const place_order = async (products: any, valueName: string, valuePhone: string, valueCity: string, valueDist: string, valueWard: string, valueAddress: string, totalPrice: number) => {
+    const { data } = await axios.post(API_URL.PLACE_ORDER, { products, valueName, valuePhone, valueCity, valueDist, valueWard, valueAddress, totalPrice })
     return data
 }
 const logout = () => (axios.get(API_URL.LOGOUT, { withCredentials: true }))
@@ -160,5 +206,14 @@ export const clientApi = {
     get_all_history_cut,
     get_detail_history_cut,
     add_rate_service,
-    add_rate_barber
+    add_rate_barber,
+    add_card_product,
+    get_card_product,
+    delete_card_product,
+    inc_quantity,
+    dec_quantity,
+    get_city,
+    get_district,
+    get_ward,
+    place_order
 }
