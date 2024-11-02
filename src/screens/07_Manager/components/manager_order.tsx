@@ -7,20 +7,36 @@
 //styled
 
 import { Space, Table, TableColumnsType, Tag, Tooltip } from "antd"
-import { listOrder } from "../data"
 import { getColumnSearchProps } from "../../../utils/getColumnSearchProps";
 import { CsText } from "../../../constants/styled";
 import { formatMoney } from "../../../utils";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { TbCreditCardPay } from "react-icons/tb";
+import { useAppDispatch } from "../../../stores";
+import { useEffect } from "react";
+import { get_all_order } from "../../../stores/home/actions";
+import { useGlobalSelector } from "../../../stores/global/selector";
+import { useHomeSelector } from "../../../stores/home/selector";
+import { setDialogDetailOrder, setPagination } from "../../../stores/home/slice";
+import { useNavigate } from "react-router-dom";
 
 const ManagerOrder = () => {
 
     // -------------------------- VAR ---------------------------
+    const dispatch = useAppDispatch()
+    const navigate = useNavigate()
     // -------------------------- STATE -------------------------
     // -------------------------- REDUX -------------------------
+    const { listOrder, total, skip, limit } = useHomeSelector()
+    const { managerAccKey } = useGlobalSelector()
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        if (managerAccKey === 3) {
+
+            dispatch(get_all_order({ queryParams: { skip: skip, limit: limit } }))
+        }
+    }, [limit, skip, managerAccKey, dispatch])
     // -------------------------- RENDER ------------------------ 
     const columns: TableColumnsType = [
         {
@@ -56,18 +72,15 @@ const ManagerOrder = () => {
                     text: 'Unpaid',
                     value: 'unpaid',
                 },
-                {
-                    text: 'Canceled',
-                    value: 'canceled',
-                },
+
             ],
             filterSearch: true,
             onFilter: (value, record) => record?.paymentStatus === value as string,
             render: (_, record) => record.paymentStatus === 'paid'
                 ? <Tag style={{ fontSize: '15px', height: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }} color="green">{record.paymentStatus}</Tag>
-                : record.paymentStatus === 'unpaid'
-                    ? <Tag style={{ fontSize: '15px', height: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }} color="blue">{record.paymentStatus}</Tag>
-                    : <Tag style={{ fontSize: '15px', height: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }} color="red">{record.paymentStatus}</Tag>
+                :
+                <Tag style={{ fontSize: '15px', height: '30px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }} color="blue">{record.paymentStatus}</Tag>
+
 
         },
 
@@ -109,10 +122,10 @@ const ManagerOrder = () => {
             render: (_, record) => (
                 <Space size="middle">
                     <Tooltip color='#ffbd5a' title="See detail">
-                        <MdOutlineRemoveRedEye className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
+                        <MdOutlineRemoveRedEye onClick={() => dispatch(setDialogDetailOrder(record._id))} className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
                     </Tooltip>
                     {record.paymentStatus === 'unpaid' && <Tooltip color='#ffbd5a' title="Pay now">
-                        <TbCreditCardPay className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
+                        <TbCreditCardPay onClick={() => navigate(`/payment/${record._id}`)} className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />
                     </Tooltip>}
                 </Space>
             ),
@@ -121,20 +134,18 @@ const ManagerOrder = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Table
-            title={() => <CsText size="20px">List Orders ({listOrder.length})</CsText>}
+            title={() => <CsText size="20px">List Orders ({total})</CsText>}
             className="shadow-3xl px-1 rounded-md bg-white"
             // loading={loading}
             columns={columns}
             dataSource={listOrder}
             scroll={{ x: true }}
-            pagination={{ pageSize: 5, total: listOrder.length, showTotal: () => `Total ${listOrder.length} items` }}
+            pagination={{ pageSize: 5, total: total, showTotal: () => `Total ${total} items` }}
             onChange={(pagination) => {
                 if (pagination.current && pagination.pageSize) {
                     const skip = (pagination.current - 1) * pagination.pageSize;
-                    console.log('skip: ', skip);
                     const limit = pagination.pageSize;
-                    console.log('limit: ', limit);
-                    // dispatch(setPagination({ skip, limit }));
+                    dispatch(setPagination({ skip, limit }));
                 }
             }}
         />

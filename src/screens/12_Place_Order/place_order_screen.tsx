@@ -12,7 +12,8 @@ import { clientApi } from "../../apis/home";
 import { CsText } from "../../constants/styled";
 import { formatMoney } from "../../utils";
 import { useLocation, useNavigate } from "react-router-dom";
-import { URL } from "../../constants/menu/url_menu";
+import { get_card_product } from "../../stores/home/actions";
+import { useAppDispatch } from "../../stores";
 const { Text } = Typography
 type FieldType = {
     name?: string;
@@ -26,8 +27,10 @@ const PlaceOrderScreen = () => {
 
     // -------------------------- VAR ---------------------------
     const { state } = useLocation()
+    console.log('state: ', state);
     const navigate = useNavigate()
     const [form] = Form.useForm()
+    const dispatch = useAppDispatch()
     // -------------------------- STATE -------------------------
     const [dataCitySelect, setDataCitySelect] = useState<any[]>([])
     const [dataDistrictSelect, setDataDistrictSelect] = useState<any[]>([])
@@ -103,9 +106,11 @@ const PlaceOrderScreen = () => {
             message.warning("Please fill information")
         } else {
 
-            const result = await clientApi.place_order(state.products, valueName, valuePhone, valueCity, valueDist, valueWard, valueAddress, state.totalPrice)
+            const result = await clientApi.place_order(state.products, valueName, valuePhone, valueCity, valueDist, valueWard, valueAddress, state.totalPrice, state.feeShip)
             if (result) {
-                navigate(URL.about)
+                navigate(`/payment/${result._id}`)
+                dispatch(get_card_product())
+
             }
             console.log('result: ', result);
         }

@@ -1,5 +1,5 @@
 import { clientApi } from "../../apis/home"
-import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
 
 export const getAllCategoryService = async (): Promise<CategoryType[]> => {
     try {
@@ -200,6 +200,49 @@ export const getCardProduct = async (): Promise<CardProductType> => {
             totalPrice: 0,
             calculatorPrice: 0,
             feeShip: 0
+        }
+    }
+}
+
+export const getPlaceOrder = async (orderId: string): Promise<OrderType | null> => {
+    try {
+        const res = await clientApi.get_place_order(orderId)
+        if (!res || res.status >= 400) {
+            throw new Error(res.message || "Failed to fetch order details");
+        }
+        return res
+    } catch (error) {
+        console.log(error)
+        throw error
+    }
+}
+export const getAllOrder = async (queryParams?: Record<string, any>): Promise<{ data: OrderType[], total: number }> => {
+    try {
+        const res = await clientApi.get_all_order(queryParams)
+        return {
+            data: res.data,
+            total: res.total
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            data: [],
+            total: 0
+        }
+    }
+}
+export const getDetailOrder = async (orderId: string): Promise<DetailOrderType | null> => {
+    try {
+        const res = await clientApi.get_detail_order(orderId)
+        return {
+            data: res.data,
+            message: res.message
+        }
+    } catch (error) {
+        console.log(error)
+        return {
+            data: null,
+            message: ""
         }
     }
 }

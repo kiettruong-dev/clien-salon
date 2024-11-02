@@ -36,6 +36,10 @@ export const API_URL = {
     SERVICE_RATE: 'client/services/rate',
     BARBER_RATE: 'client/barber/rate',
     PLACE_ORDER: 'client/place-order',
+    PLACE_ORDER_DETAIL: 'client/place-order',
+    ORDER_CONFIRM: 'client/place-order/confirm',
+    ALL_ORDER: 'client/order',
+    DETAIL_ORDER: 'client/order',
     CITY: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/province',
     DISTRICT: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/district',
     WARD: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/ward'

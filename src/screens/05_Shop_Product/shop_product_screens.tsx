@@ -13,7 +13,7 @@ import { BrandProductData, options } from "./data"
 import { useEffect, useState } from "react"
 import { formatMoney, formatSlug } from "../../utils"
 import { IoIosSearch } from "react-icons/io"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAppDispatch } from "../../stores"
 import { get_all_category_product, get_filter_product } from "../../stores/home/actions"
 import { useHomeSelector } from "../../stores/home/selector"
@@ -26,6 +26,7 @@ const ShopProductScreens = () => {
 
   // -------------------------- VAR ---------------------------
   const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useAppDispatch()
   const { listProduct, priceMin: min, priceMax: max, total, categoryProduct } = useHomeSelector()
   // -------------------------- STATE -------------------------
@@ -88,7 +89,7 @@ const ShopProductScreens = () => {
     dispatch(get_filter_product({
       queryParams
     }))
-  }, [dispatch, currentValue, pageSizeValue, searchValue, sortValue, starValue, priceMin, priceMax, brandValue, categoryValue])
+  }, [dispatch, currentValue, pageSizeValue, searchValue, sortValue, starValue, priceMin, priceMax, brandValue, categoryValue, location])
   useEffect(() => {
     dispatch(get_all_category_product())
   }, [dispatch])
@@ -239,6 +240,7 @@ const ShopProductScreens = () => {
                         </div>
                       }
                       <Flex vertical onClick={() => handleClick(e._id, e.category.name)}>
+                        <Text style={{ textAlign: 'end', fontSize: '14px', color: '#c4c4c4' }} italic>Sold {e.sold}</Text>
                         <Text style={{ fontSize: '20px', color: '#005C78' }} ellipsis>{e.name}</Text>
                         <Flex align="center" justify="space-between">
                           <Text style={{ fontSize: '16px', color: '#E88D67' }}>{formatMoney(e.price)}đ</Text>

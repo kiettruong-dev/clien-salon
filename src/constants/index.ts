@@ -20,3 +20,14 @@ export enum StatusHistoryCut {
     COMPLETED = 'completed',
     CANCELED = 'canceled',
 }
+export enum PaymentStatus {
+    PAID = 'paid',
+    UNPAID = 'unpaid',
+}
+export enum DeliveryStatus {
+    PENDING = "pending",
+    SHIPPED = "shipped",
+    DELIVERED = "delivered",
+    CANCELLED = "cancelled",
+    FAILED_DELIVERY = "failed-delivery"
+}

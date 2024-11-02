@@ -16,6 +16,7 @@ import ManagerAppointment from "./components/manager_appointment";
 import { useAppDispatch } from "../../stores";
 import ManagerHistoryCutDetail from "./dialog/manager_history_cut_detail";
 import { setManagerAccKey } from "../../stores/global/slice";
+import ManagerOrderDetail from "./dialog/manager_order_detail";
 //function
 //constants
 //styled
@@ -99,6 +100,7 @@ const ManagerScreen = () => {
         <div className=" pt-10">
             <Tabs tabPosition={"left"} defaultActiveKey="1" items={items} onChange={onChange} />
             <ManagerHistoryCutDetail />
+            <ManagerOrderDetail/>
         </div>
     )
 }

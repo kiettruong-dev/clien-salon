@@ -1,4 +1,5 @@
-import { UserRecordType } from "../global/type";
+import { DeliveryStatus, PaymentStatus } from "../../constants";
+import { UserRecordType, UserType } from "../global/type";
 
 export enum Status {
     ACTIVE = 'active',
@@ -139,6 +140,34 @@ export interface HistoryCutType {
     createdAt: string;
 }
 
+export interface OrderType {
+    _id: string,
+    products: [
+        {
+            product: ProductType,
+            quantity: number
+        }
+    ],
+    price: number,
+    shippingFee: number,
+    paymentStatus: PaymentStatus,
+    deliveryStatus: DeliveryStatus,
+    createdAt: string,
+    date: string,
+    shippingInfo: {
+        name: string;
+        phone: string;
+        address: string;
+        commune: string;
+        district: string;
+        city: string;
+    };
+    user: UserType,
+}
+export interface DetailOrderType {
+    data: OrderType | null,
+    message: string
+}
 export interface InitialState {
     isLoading: boolean;
     idCategory: string;
@@ -163,6 +192,13 @@ export interface InitialState {
     skip: number;
     limit: number;
     dialogDetailHistoryCut: string
+    dialogDetailOrder: string
+    dialogOrder: string
+    dialogOrderFailed: string
     historyCut: HistoryCutType[]
+    listOrder: OrderType[]
     detailHistoryCut: HistoryCutType | null,
+    detailPlaceOrder: OrderType | null,
+    detailOrder: DetailOrderType | null,
+    isFailed: string
 }

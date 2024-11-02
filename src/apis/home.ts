@@ -171,8 +171,25 @@ const get_ward = async (district_id: number) => {
     return data
 }
 
-const place_order = async (products: any, valueName: string, valuePhone: string, valueCity: string, valueDist: string, valueWard: string, valueAddress: string, totalPrice: number) => {
-    const { data } = await axios.post(API_URL.PLACE_ORDER, { products, valueName, valuePhone, valueCity, valueDist, valueWard, valueAddress, totalPrice })
+const place_order = async (products: any, valueName: string, valuePhone: string, valueCity: string, valueDist: string, valueWard: string, valueAddress: string, totalPrice: number, shippingFee: number) => {
+    const { data } = await axios.post(API_URL.PLACE_ORDER, { products, valueName, valuePhone, valueCity, valueDist, valueWard, valueAddress, totalPrice, shippingFee })
+    return data
+}
+
+const get_place_order = async (orderId: string) => {
+    const { data } = await axios.get(`${API_URL.PLACE_ORDER_DETAIL}/${orderId}`)
+    return data
+}
+const get_detail_order = async (orderId: string) => {
+    const { data } = await axios.get(`${API_URL.DETAIL_ORDER}/${orderId}`)
+    return data
+}
+const get_all_order = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.ALL_ORDER, { params: queryParams })
+    return data
+}
+const order_confirm = async (orderId: string) => {
+    const { data } = await axios.put(API_URL.ORDER_CONFIRM, { orderId })
     return data
 }
 const logout = () => (axios.get(API_URL.LOGOUT, { withCredentials: true }))
@@ -215,5 +232,9 @@ export const clientApi = {
     get_city,
     get_district,
     get_ward,
-    place_order
+    place_order,
+    get_detail_order,
+    get_place_order,
+    order_confirm,
+    get_all_order
 }

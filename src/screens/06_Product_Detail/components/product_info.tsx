@@ -15,6 +15,8 @@ import { useHomeSelector } from "../../../stores/home/selector"
 import { clientApi } from "../../../apis/home"
 import { useAppDispatch } from "../../../stores"
 import { get_card_product } from "../../../stores/home/actions"
+import { useNavigate } from "react-router-dom"
+import { URL } from "../../../constants/menu/url_menu"
 
 const { Paragraph } = Typography
 const ProductInfo = () => {
@@ -23,6 +25,7 @@ const ProductInfo = () => {
     const { detailProduct } = useHomeSelector()
     const dispatch = useAppDispatch()
     const data = detailProduct
+    const navigate = useNavigate()
     // -------------------------- STATE -------------------------
     const [valueQuality, setValueQuality] = useState<number>(1)
     const [refresh, setRefresh] = useState(Date.now())
@@ -72,6 +75,17 @@ const ProductInfo = () => {
                 })
             }
         }
+    }
+    const handleBuyNow = () => {
+        const calculatorPrice = detailProduct?.discountedPrice ? Number(detailProduct.discountedPrice) * valueQuality : Number(detailProduct?.price) * valueQuality
+        const cardProduct = {
+            calculatorPrice: calculatorPrice,
+            feeShip: 50000,
+            products: [{ product: detailProduct, quantity: valueQuality }],
+            totalItem: 1,
+            totalPrice: calculatorPrice + 50000
+        }
+        navigate(URL.placeOrder, { state: cardProduct })
     }
     // -------------------------- EFFECT ------------------------
     useEffect(() => {
@@ -126,13 +140,13 @@ const ProductInfo = () => {
                             formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
                             parser={(value) => value?.replace(/\$\s?|(,*)/g, '') as unknown as number}
                         ></InputNumber> */}
-                       
+
                         <Button disabled={valueQuality >= Number(data?.stock)} onClick={() => handlePlus(valueQuality)} color="default" variant="text"><FaPlus /></Button>
                     </Flex>
                 </Flex>
             </Flex>
             <Flex gap={16}>
-                <Button size="large" className="w-full" type="primary">Buy now</Button>
+                <Button onClick={handleBuyNow} size="large" className="w-full" type="primary">Buy now</Button>
                 <Button size="large" className="w-full" type="default" onClick={() => handleAddToCart(data?._id as string)}>Add to cart</Button>
             </Flex>
         </Col>

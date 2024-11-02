@@ -18,6 +18,7 @@ export const URL = {
     cartProduct: '/cart-product',
     summaryService: '/service-summary',
     placeOrder: '/place-order',
+    payment: '/payment/:orderId',
 
     about: '/about',
     contact: '/contact',

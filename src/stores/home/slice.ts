@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_all_history_cut, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_product, get_card_service, get_category_filter_service, get_detail_history_cut, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product } from "./actions";
+import { get_all_category_product, get_all_category_service, get_all_history_cut, get_all_order, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_product, get_card_service, get_category_filter_service, get_detail_history_cut, get_place_order, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product, get_detail_order } from "./actions";
 
 
 
@@ -29,8 +29,14 @@ const initialState: InitialState = {
     historyCut: [],
     dialogDetailHistoryCut: '',
     detailHistoryCut: null,
-    cardProduct: null
-
+    cardProduct: null,
+    detailPlaceOrder: null,
+    listOrder: [],
+    dialogOrder: '',
+    isFailed: '',
+    dialogOrderFailed: '',
+    dialogDetailOrder: '',
+    detailOrder: null
 
 }
 
@@ -50,6 +56,18 @@ export const homeSlice = createSlice({
         },
         setDialogDetailHistoryCut: (state, action) => {
             state.dialogDetailHistoryCut = action.payload
+        },
+        setDialogDetailOrder: (state, action) => {
+            state.dialogDetailOrder = action.payload
+        },
+        setDialogOrder: (state, action) => {
+            state.dialogOrder = action.payload
+        },
+        setDialogOrderFailed: (state, action) => {
+            state.dialogOrderFailed = action.payload
+        },
+        setIsFailed: (state) => {
+            state.isFailed = ""
         }
     },
     extraReducers: (builder) => {
@@ -210,10 +228,46 @@ export const homeSlice = createSlice({
         builder.addCase(get_detail_history_cut.rejected, (state) => {
             state.isLoading = false
         })
+        builder.addCase(get_place_order.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_place_order.fulfilled, (state, actions) => {
+            state.detailPlaceOrder = actions.payload
+            state.isLoading = false
+        })
+        builder.addCase(get_place_order.rejected, (state, actions) => {
+            state.isLoading = false
+            state.isFailed = actions.payload as unknown as string
+        })
+        builder.addCase(get_all_order.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_all_order.fulfilled, (state, actions) => {
+            const data = actions.payload
+            state.listOrder = data.data
+            state.total = data.total
+            state.isLoading = false
+        })
+        builder.addCase(get_all_order.rejected, (state) => {
+            state.isLoading = false
+           
+        })
+        builder.addCase(get_detail_order.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_detail_order.fulfilled, (state, actions) => {
+            const data = actions.payload
+            state.detailOrder = data
+            state.isLoading = false
+        })
+        builder.addCase(get_detail_order.rejected, (state) => {
+            state.isLoading = false
+           
+        })
     },
 })
 const { actions } = homeSlice;
 
-export const { setIdCategory, setAppointment, setPagination, setDialogDetailHistoryCut } = actions;
+export const { setIdCategory, setAppointment, setPagination, setDialogDetailHistoryCut, setDialogOrder, setDialogOrderFailed, setIsFailed, setDialogDetailOrder } = actions;
 
 export default homeSlice.reducer

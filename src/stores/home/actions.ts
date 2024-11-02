@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, HistoryCutType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardProduct, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailProduct, getDetailService, getFilterProduct, getTopBarber, getTopProduct } from "./fectData";
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
+import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAllOrder, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardProduct, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailOrder, getDetailProduct, getDetailService, getFilterProduct, getPlaceOrder, getTopBarber, getTopProduct } from "./fectData";
+import { AxiosError } from "axios";
 
 
 interface FetchProductParams {
@@ -113,6 +114,36 @@ export const get_detail_history_cut = createAsyncThunk<HistoryCutType | null, { 
     "home/get_detail_history_cut",
     async ({ historyId }) => {
         const data = await getDetailHistoryCut(historyId)
+        return data
+    }
+);
+export const get_place_order = createAsyncThunk<OrderType | null, { orderId: string }>(
+    "home/get_place_order",
+    async ({ orderId },{ rejectWithValue }) => {
+        try {
+            const data = await getPlaceOrder(orderId)
+            return data
+        } catch (error) {
+            console.log('error: ', error);
+            if (error instanceof AxiosError && error.response) {
+                return rejectWithValue(error.response.data.message);
+            }
+            return rejectWithValue("An unknown error occurred");
+        }
+      
+    }
+);
+export const get_all_order = createAsyncThunk<{ data: OrderType[], total: number }, { queryParams?: Record<string, any> }>(
+    "home/get_all_order",
+    async ({ queryParams }) => {
+        const data = await getAllOrder(queryParams)
+        return data
+    }
+);
+export const get_detail_order = createAsyncThunk<DetailOrderType | null, { orderId: string }>(
+    "home/get_detail_order",
+    async ({ orderId }) => {
+        const data = await getDetailOrder(orderId)
         return data
     }
 );
