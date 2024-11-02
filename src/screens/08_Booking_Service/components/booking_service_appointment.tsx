@@ -14,8 +14,8 @@ const BookingServiceAppointment = () => {
     const { appointmentBarber } = useHomeSelector();
     const { serviceDuration = 0 } = state || {};
     const [selectedSlot, setSelectedSlot] = useState(null);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [timeSlots, setTimeSlots] = useState(generateTimeSlots(OPEN_TIME, CLOSED_TIME));
+
+    const [timeSlots] = useState(generateTimeSlots(OPEN_TIME, CLOSED_TIME));
 
     const currentTime = new Date();
     const currentMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();

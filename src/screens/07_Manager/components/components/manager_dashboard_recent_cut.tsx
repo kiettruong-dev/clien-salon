@@ -48,7 +48,7 @@ const ManagerDashboardRecentCut = () => {
             dataIndex: 'service',
             key: 'service',
             render: (_, record) => <div >
-                {record?.service?.map((e) => <Tag>{e.name}</Tag>)}
+                {record?.service?.map((e: any) => <Tag>{e?.name}</Tag>)}
 
             </div>
         },
@@ -115,7 +115,7 @@ const ManagerDashboardRecentCut = () => {
             fixed: 'right',
             align: 'center',
             width: "8%",
-            render: (_, record) => (
+            render: () => (
                 <Space size="middle">
                     <Tooltip color='#ffbd5a' title="See detail">
                         <MdOutlineRemoveRedEye className='hover:text-[#ffbd5a] cursor-pointer transition-all duration-300' size={23} />

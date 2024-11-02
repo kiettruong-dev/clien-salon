@@ -57,7 +57,7 @@ import { clientApi } from "../../../apis/home";
 //     showSpinner: boolean;
 // }
 // Custom component to wrap the PayPalButtons and show loading spinner
-const ButtonWrapper = ({ currency, showSpinner, amount, payload, isSuccess }) => {
+const ButtonWrapper = ({ currency, showSpinner, amount, payload, isSuccess }: any) => {
     const [{ isPending, options }, dispatch] = usePayPalScriptReducer();
     useEffect(() => {
         dispatch({
@@ -85,7 +85,7 @@ const ButtonWrapper = ({ currency, showSpinner, amount, payload, isSuccess }) =>
                 disabled={false}
                 forceReRender={[{ layout: "vertical" }, currency, amount]}
                 fundingSource={undefined}
-                createOrder={(data, actions) =>
+                createOrder={(_data, actions) =>
                     actions.order
                         .create({
                             purchase_units: [
@@ -96,7 +96,7 @@ const ButtonWrapper = ({ currency, showSpinner, amount, payload, isSuccess }) =>
                         })
                         .then((orderId) => orderId)
                 }
-                onApprove={async (data, actions) =>
+                onApprove={async (_data, actions) =>
                     actions?.order?.capture().then(async (response) => {
 
                         if (response.status === "COMPLETED") {
@@ -109,7 +109,7 @@ const ButtonWrapper = ({ currency, showSpinner, amount, payload, isSuccess }) =>
     );
 };
 
-const Paypal = ({ amount, payload, setIsSuccess }) => {
+const Paypal = ({ amount, payload, setIsSuccess }: any) => {
     return (
         <div style={{ maxWidth: "750px", minHeight: "200px" }}>
             <PayPalScriptProvider options={{ clientId: "test", components: "buttons", currency: "USD" }}>
