@@ -29,6 +29,7 @@ import ServiceSummaryScreen from "./screens/10_Service_Summary/service_summary_s
 import CartProductScreen from "./screens/11_Cart_Product/cart_product_screen"
 import PlaceOrderScreen from "./screens/12_Place_Order/place_order_screen"
 import PaymentScreen from "./screens/13_Payment/payment_screen"
+import PredictScreen from "./screens/14_Predict/predict_screen"
 //styled
 
 
@@ -76,6 +77,7 @@ const App = () => {
           <Route path={URL.summaryService} element={<ServiceSummaryScreen />} />
           <Route path={URL.placeOrder} element={<PlaceOrderScreen />} />
           <Route path={URL.payment} element={<PaymentScreen />} />
+          <Route path={URL.predict} element={<PredictScreen />} />
           <Route path="*" element={<PageNotFoundScreen />}></Route>
         </Route>
 

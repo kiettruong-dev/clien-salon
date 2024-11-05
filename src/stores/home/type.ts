@@ -168,6 +168,23 @@ export interface DetailOrderType {
     data: OrderType | null,
     message: string
 }
+export interface HairStyleItem {
+    _id: string,
+    name: string,
+    image: string,
+    shape: string,
+    code: number,
+    createdAt: Date,
+    updatedAt: Date,
+}
+export interface HairColorItem {
+    _id: string,
+    name: string,
+    image: string,
+    color: string,
+    createdAt: Date,
+    updatedAt: Date,
+}
 export interface InitialState {
     isLoading: boolean;
     idCategory: string;
@@ -180,6 +197,8 @@ export interface InitialState {
     detailService: ServiceType | null,
     listServiceByCategory: ServiceType[]
     total: number
+    totalListHairShape: number
+    totalListHairColor: number
     priceMax: number,
     priceMin: number,
     listProduct: ProductType[]
@@ -201,4 +220,6 @@ export interface InitialState {
     detailPlaceOrder: OrderType | null,
     detailOrder: DetailOrderType | null,
     isFailed: string
+    listHairShape: HairStyleItem[];
+    listHairColor: HairColorItem[];
 }

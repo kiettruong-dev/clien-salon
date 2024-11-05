@@ -42,6 +42,10 @@ export const API_URL = {
     DETAIL_ORDER: 'client/order',
     CITY: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/province',
     DISTRICT: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/district',
-    WARD: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/ward'
+    WARD: 'https://online-gateway.ghn.vn/shiip/public-api/master-data/ward',
+    UPLOAD_IMAGE_BOT: '/bot/upload-image',
+    HAIR_FAST_GAN: '/bot/hair-fast',
+    ALL_HAIR_SHAPE: 'client/config/shape/all',
+    ALL_HAIR_COLOR: 'client/config/color/all',
 
 }

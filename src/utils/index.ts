@@ -1,3 +1,5 @@
+import { GetProp, UploadProps } from "antd";
+
 export const hightLightByUrl = (menus: any, pathname: any) => {
     for (const menu of menus) {
         if (menu.url === pathname) {
@@ -62,3 +64,11 @@ export const convertMinutesToHours = (totalMinutes: number): string => {
 
     return `${formattedHours}h:${formattedMinutes}m`;
 };
+type FileType = Parameters<GetProp<UploadProps, 'beforeUpload'>>[0];
+export const getBase64 = (file: FileType): Promise<string> =>
+    new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = (error) => reject(error);
+    });

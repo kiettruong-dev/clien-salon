@@ -1,5 +1,5 @@
 import { clientApi } from "../../apis/home"
-import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HairColorItem, HairStyleItem, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type"
 
 export const getAllCategoryService = async (): Promise<CategoryType[]> => {
     try {
@@ -246,3 +246,78 @@ export const getDetailOrder = async (orderId: string): Promise<DetailOrderType |
         }
     }
 }
+
+export const getAllHairShape = async (queryParams?: Record<string, any>): Promise<{ data: HairStyleItem[], total: number }> => {
+    try {
+        const res = await clientApi.get_all_hair_shape(queryParams)
+        return {
+            data: res.data,
+            total: res.total
+        }
+    } catch (error) {
+        console.log('error: ', error);
+        return {
+            data: [],
+            total: 0
+        }
+    }
+}
+export const getAllHairColor = async (queryParams?: Record<string, any>): Promise<{ data: HairColorItem[], total: number }> => {
+    try {
+        const res = await clientApi.get_all_hair_color(queryParams)
+        return {
+            data: res.data,
+            total: res.total
+        }
+    } catch (error) {
+        console.log('error: ', error);
+        return {
+            data: [],
+            total: 0
+        }
+    }
+}
+
+// export const getListHairStyle = async (skip: number, limit: number, code?: number): Promise<{ items: HairStyleItem[], total: number }> => {
+//     try {
+//         const res = await clientApi.get_all_hair_shape({
+//             skip: skip,
+//             limit: limit,
+//             code: code
+//         })
+//         const resultItems = res.data
+//             ?? []
+//         const resultTotal = res?.total ?? 0
+//         return {
+//             items: resultItems,
+//             total: resultTotal
+//         }
+//     } catch (error) {
+//         console.log(error)
+//         return {
+//             items: [],
+//             total: 0
+//         }
+//     }
+// }
+// export const getListHairColor = async (skip: number, limit: number): Promise<{ items: HairColorItem[], total: number }> => {
+//     try {
+//         const res = await clientApi.get_all_hair_color({
+//             skip: skip,
+//             limit: limit,
+//         })
+//         const resultItems = res.data
+//             ?? []
+//         const resultTotal = res?.total ?? 0
+//         return {
+//             items: resultItems,
+//             total: resultTotal
+//         }
+//     } catch (error) {
+//         console.log(error)
+//         return {
+//             items: [],
+//             total: 0
+//         }
+//     }
+// }

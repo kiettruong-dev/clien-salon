@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
-import { getAllCategoryProduct, getAllCategoryService, getAllHistoryCut, getAllOrder, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardProduct, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailOrder, getDetailProduct, getDetailService, getFilterProduct, getPlaceOrder, getTopBarber, getTopProduct } from "./fectData";
+import { AppointmentType, BarberType, CardProductType, CardServiceType, CategoryType, DetailOrderType, HairColorItem, HairStyleItem, HistoryCutType, OrderType, PriceRange, ProductTop, ProductType, ServiceType } from "./type";
+import { getAllCategoryProduct, getAllCategoryService, getAllHairColor, getAllHairShape, getAllHistoryCut, getAllOrder, getAppointmentBarber, getAppointmentUser, getBarberSkill, getCardProduct, getCardService, getCategoryFilterService, getDetailHistoryCut, getDetailOrder, getDetailProduct, getDetailService, getFilterProduct, getPlaceOrder, getTopBarber, getTopProduct } from "./fectData";
 import { AxiosError } from "axios";
 
 
@@ -119,7 +119,7 @@ export const get_detail_history_cut = createAsyncThunk<HistoryCutType | null, { 
 );
 export const get_place_order = createAsyncThunk<OrderType | null, { orderId: string }>(
     "home/get_place_order",
-    async ({ orderId },{ rejectWithValue }) => {
+    async ({ orderId }, { rejectWithValue }) => {
         try {
             const data = await getPlaceOrder(orderId)
             return data
@@ -130,7 +130,7 @@ export const get_place_order = createAsyncThunk<OrderType | null, { orderId: str
             }
             return rejectWithValue("An unknown error occurred");
         }
-      
+
     }
 );
 export const get_all_order = createAsyncThunk<{ data: OrderType[], total: number }, { queryParams?: Record<string, any> }>(
@@ -147,3 +147,32 @@ export const get_detail_order = createAsyncThunk<DetailOrderType | null, { order
         return data
     }
 );
+export const get_all_hair_shape = createAsyncThunk<{ data: HairStyleItem[], total: number }, { queryParams?: Record<string, any> }>(
+    "home/get_all_hair_shape",
+    async ({ queryParams }) => {
+        const data = await getAllHairShape(queryParams)
+        return data
+    }
+);
+export const get_all_hair_color = createAsyncThunk<{ data: HairColorItem[], total: number }, { queryParams?: Record<string, any> }>(
+    "home/get_all_hair_color",
+    async ({ queryParams }) => {
+        const data = await getAllHairColor(queryParams)
+        return data
+    }
+);
+// export const get_allHairStyle = createAsyncThunk<{ items: HairStyleItem[], total: number }, FetchListQuery>(
+//     "admin/get_allHairStyle",
+//     async (query) => {
+//         const data = await getListHairStyle(query.skip, query.limit, query.code)
+//         return data
+//     }
+// );
+
+// export const get_allHairColor = createAsyncThunk<{ items: HairColorItem[], total: number }, FetchListQuery>(
+//     "admin/get_allHairColor",
+//     async (query) => {
+//         const data = await getListHairColor(query.skip, query.limit)
+//         return data
+//     }
+// );

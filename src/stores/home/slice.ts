@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { InitialState } from "./type";
-import { get_all_category_product, get_all_category_service, get_all_history_cut, get_all_order, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_product, get_card_service, get_category_filter_service, get_detail_history_cut, get_place_order, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product, get_detail_order } from "./actions";
+import { get_all_category_product, get_all_category_service, get_all_history_cut, get_all_order, get_appointment_barber, get_appointment_user, get_barber_skill, get_card_product, get_card_service, get_category_filter_service, get_detail_history_cut, get_place_order, get_detail_product, get_detail_service, get_filter_product, get_top_barber, get_top_product, get_detail_order, get_all_hair_shape, get_all_hair_color } from "./actions";
 
 
 
@@ -36,7 +36,11 @@ const initialState: InitialState = {
     isFailed: '',
     dialogOrderFailed: '',
     dialogDetailOrder: '',
-    detailOrder: null
+    detailOrder: null,
+    listHairColor: [],
+    listHairShape: [],
+    totalListHairShape: 0,
+    totalListHairColor: 0
 
 }
 
@@ -250,7 +254,7 @@ export const homeSlice = createSlice({
         })
         builder.addCase(get_all_order.rejected, (state) => {
             state.isLoading = false
-           
+
         })
         builder.addCase(get_detail_order.pending, (state) => {
             state.isLoading = true
@@ -262,7 +266,33 @@ export const homeSlice = createSlice({
         })
         builder.addCase(get_detail_order.rejected, (state) => {
             state.isLoading = false
-           
+
+        })
+        builder.addCase(get_all_hair_shape.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_all_hair_shape.fulfilled, (state, actions) => {
+            const data = actions.payload
+            state.listHairShape = data.data
+            state.totalListHairShape = data.total
+            state.isLoading = false
+        })
+        builder.addCase(get_all_hair_shape.rejected, (state) => {
+            state.isLoading = false
+
+        })
+        builder.addCase(get_all_hair_color.pending, (state) => {
+            state.isLoading = true
+        })
+        builder.addCase(get_all_hair_color.fulfilled, (state, actions) => {
+            const data = actions.payload
+            state.listHairColor = data.data
+            state.totalListHairColor = data.total
+            state.isLoading = false
+        })
+        builder.addCase(get_all_hair_color.rejected, (state) => {
+            state.isLoading = false
+
         })
     },
 })

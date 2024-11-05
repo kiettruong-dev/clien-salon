@@ -192,6 +192,17 @@ const order_confirm = async (orderId: string) => {
     const { data } = await axios.put(API_URL.ORDER_CONFIRM, { orderId })
     return data
 }
+
+const get_all_hair_shape = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.ALL_HAIR_SHAPE, { params: queryParams })
+    return data
+}
+const get_all_hair_color = async (queryParams?: Record<string, any>) => {
+    const { data } = await axios.get(API_URL.ALL_HAIR_COLOR, { params: queryParams })
+    return data
+}
+
+
 const logout = () => (axios.get(API_URL.LOGOUT, { withCredentials: true }))
 
 export const clientApi = {
@@ -236,5 +247,7 @@ export const clientApi = {
     get_detail_order,
     get_place_order,
     order_confirm,
-    get_all_order
+    get_all_order,
+    get_all_hair_shape,
+    get_all_hair_color
 }
