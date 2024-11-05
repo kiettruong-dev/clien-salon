@@ -19,16 +19,17 @@ const HomeScreen = () => {
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
-    
+
     // -------------------------- MAIN --------------------------
 
     return (
         <div className="h-fit w-full pb-4">
-            <HomeServices/>
+            <div>hoho</div>
+            <HomeServices />
             <Divider className="my-16"></Divider>
-            <HomeBarber/>
+            <HomeBarber />
             <Divider className="my-16"></Divider>
-            <HomeShop/>
+            <HomeShop />
         </div>
     )
 }
